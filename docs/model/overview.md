@@ -34,7 +34,7 @@ flowchart LR
 
 ### Trust boundaries — the load-bearing walls
 
-- The fleet host is reachable only over a private network. Nothing on the bench is publicly exposed.
+- The fleet host is reachable only over a private network. Nothing on the bench is publicly exposed. (This factory's reference choice for the overlay is Tailscale; any mesh VPN or private overlay with the same properties serves — see [stage 2 of the recipe](../recipe/02-the-host.md).)
 - The factory works as a **machine account** with push access and never admin, never as the owner's personal account. Any step that depends on which account is signed in names the account, the window, and the on-screen check before the step.
 - Secrets live in vaults and key files, never in repos. Docs say where credentials live, never their values.
 - Worker execution is isolated: a fresh worktree per task, task-scoped credentials only, no production credentials reachable, and provider keys held outside the workspace. Per-task containers are an advanced, unproven option that would harden the same boundary (see [agent fleet](agent-fleet.md)).
