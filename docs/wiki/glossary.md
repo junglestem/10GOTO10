@@ -11,7 +11,8 @@
 - **Baseline / advanced** — labels on parts of the model: baseline is proven in operation; advanced is specified but not yet proven. See [recipe](../recipe/README.md).
 - **Closing packet** — the assembled evidence (what changed and why, gate history, verification evidence, open risks) the owner reviews at the gate. See [closing gate](../model/closing-gate.md).
 - **Committee report** — the durable record of a planning session: decision, votes, rationale, plan, criteria. See [planning committee](../model/planning-committee.md).
-- **Conductor** — the single front door and committee chair; not a worker seat. See [agent fleet](../model/agent-fleet.md).
+- **Chief of staff** — see **Conductor**; the terms are synonymous.
+- **Conductor** — the single front door and committee chair; not a worker seat. The conductor is the owner's chief of staff — "conductor" and "chief of staff" name the same role, and that role also chairs the planning committee. See [agent fleet](../model/agent-fleet.md).
 - **Committee chair** — the role the conductor plays in planning. See [planning committee](../model/planning-committee.md).
 - **Constitutional / operational tier** — the two levels of lock on standards: owner-approved versus committee-amendable. See [pattern reuse and deviation](../model/pattern-reuse-and-deviation.md).
 - **Context brief** — the compiled wiki synthesis a seat reads at dispatch. See [continuous improvement](../model/continuous-improvement.md).

@@ -56,7 +56,7 @@ flowchart LR
 
 | Layer | Job |
 |---|---|
-| **Conductor** | Single front door: intake, committee chair, dispatch, reporting, approvals in the front-door chat. Continuity lives in the repos — losing the conductor is a slowdown, not a single point of failure. |
+| **Conductor** | The owner's chief of staff — "conductor" and "chief of staff" are synonymous in this model, and the conductor also chairs the planning committee. Single front door: intake, committee chair, dispatch, reporting, approvals in the front-door chat. Continuity lives in the repos — losing the conductor is a slowdown, not a single point of failure. |
 | **Edge** | Always-on listener: webhooks, schedules, alerts. Hands events to the conductor or fires a deterministic workflow — never prompts workers directly. |
 | **Control plane** | Runs every seat in its native harness: threads, worktrees, per-turn checkpoints, approvals, usage accounting, one multi-host view. Committee and conductor work runs as threads; worker execution runs in isolated worktree threads. The conductor drives it through its agent interface — *supervised* approval mode for the conductor's own threads, *auto-accept* only for isolated worktree workers. Approvals stay client-side. |
 | **Deterministic layer** | Typed, repeatable workflows for the factory's own build, test, and release steps, run at little or no model cost, with vaulted secrets and an audit trail. Application workflows belong to the application, not to this layer. |
