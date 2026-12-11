@@ -8,6 +8,17 @@ The owner is "fire-and-forget": the owner should never have to hold a follow-up 
 
 The conductor is the single interface between the owner and the factory: conductor and committee chair, not a worker seat. Work is dispatched to the fleet; the owner deals with the conductor. Every agent communication stays human-readable on the git host so the owner can monitor and interject at any point.
 
+## Capture — nothing lives in a head
+
+An idea that exists only in someone's memory is already lost; it just doesn't know it yet. Capture is a first-class step, ahead of intake:
+
+- **Drop it where you stand.** The owner states the idea in the front-door chat, or any writer — human or agent — drops one markdown note per idea into a repo's inbox (`docs/inbox/`, named `YYYY-MM-DD-<slug>.md`). The note carries the idea in the words it arrived in and is never edited after the drop.
+- **The conductor files it in the same pass.** Every capture becomes a filed work item in the record, with the original wording preserved — or a wiki page, when it is knowledge rather than work. The conductor confirms the filing back to the owner; from that moment the owner does not track it.
+- **A filed item carries its lane from birth.** Fast path or full committee, set at filing — so a captured idea is already on the road to development, not sitting in a someday list.
+- **The sweep is the safety net.** The standing ingest pass files inbox notes and moves them to `processed/`; anything that cannot be filed cleanly is reported as an exception, never silently dropped.
+
+The owner's part ends at saying the idea once. The system's part is that it cannot fall out.
+
 ## The five touchpoints
 
 The conductor interrupts the owner at exactly five points:
