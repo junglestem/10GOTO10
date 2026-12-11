@@ -92,4 +92,8 @@ Tempo is a configurable posture: when agent work runs, and how human gates wait 
 - Single front door. The owner manages the factory through the conductor; the stack underneath is for diving into by choice, never by necessity.
 - The owner's laptop is a viewport, never a host.
 - No recurring re-approvals.
+- **Read back before reporting done.** Every filing, comment, and configuration change is read back from the record before the conductor reports it. A write that has not been read back has not happened yet.
+- **Stalls escalate.** A gate that has not moved across two check cycles is a stall: the conductor escalates it in the next report, naming the block and the action that clears it. An unchanged gate is never reported as "no change."
+- **Questions carry the as-built design.** A question put to the owner states what is already built — the current behavior — before it asks, so the owner decides between staying the course and changing it, with the facts in hand.
+- **Approvals are explicit and item-scoped.** The conductor dispatches on a stated approval. Discussion and exploration produce filings and findings, not dispatches — and approving one item approves that item.
 - Designed for small scale and a human of one. Scale problems — review bandwidth, factory tenancy and isolation — are deferred until they bind.
