@@ -13,7 +13,8 @@ A factory that runs day to day without consuming the owner. The daily practice i
 3. **Daily factory status** — open items, current priority, capacity, and the bottleneck list of items awaiting the owner.
 4. **Factory pulse** — a small summary every couple of hours while the factory is active; silent when nothing changed.
 5. **Cost reporting** — aggregated from harness ledgers on a cadence you choose.
-6. **Nightly documentation sweep** — the day's merged work checked against the docs and the wiki.
+6. **Deploy watch** — the platform's services and latest deploys compared against the record on a short cadence; failed or missed deploys get a bounded response, code causes become filed work items, dashboard-only actions escalate to the owner. See [CI/CD](../guide/cicd.md).
+7. **Nightly documentation sweep** — the day's merged work checked against the docs and the wiki.
 
 Set times and frequencies yourself; the model fixes the shape, not the clock.
 

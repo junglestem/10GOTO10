@@ -1,0 +1,77 @@
+# Deployment blueprint skeleton — Render (reference platform)
+#
+# Copy into the app repo as render.yaml and adapt. The blueprint declares the
+# app's production shape as code: services, pre-deploy steps, scheduled jobs,
+# and the NAMES of environment variables. Values — above all secrets — live in
+# the platform, never in this file: mark secret variables `sync: false` so the
+# platform prompts for them and the repo never sees them.
+#
+# Sequencing rule: set a service's secrets BEFORE its first deploy. A service
+# whose config references a credential that is not yet set fails in
+# pre-deploy. Register first, deploy second.
+#
+# Example inventory for one app: a web service, a background worker, a
+# private service, and a scheduled job. Rename freely; keep the shapes.
+
+services:
+  - type: web
+    name: app-web
+    env: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    preDeployCommand: python manage.py migrate --noinput
+    startCommand: gunicorn project.wsgi:application
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: DJANGO_SETTINGS_MODULE
+        value: project.settings
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: app-db
+          property: connectionString
+
+  - type: worker
+    name: app-worker
+    env: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: python manage.py runworker
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: app-db
+          property: connectionString
+
+  # Private services are reachable only inside the platform's private
+  # network — the home for internal relays, collectors, and brokers.
+  - type: pserv
+    name: app-private
+    env: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: python manage.py runprivate
+    autoDeploy: true
+    envVars:
+      - key: PRIVATE_API_TOKEN
+        sync: false
+
+  - type: cron
+    name: app-nightly
+    env: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    command: python manage.py nightly_job
+    schedule: "15 3 * * *"
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: app-db
+          property: connectionString
+
+databases:
+  - name: app-db
+    plan: basic-256mb

@@ -15,7 +15,7 @@ The front door. Every document collection in this repo is linked from here, and 
 | [wiki/](wiki/index.md) | **The compiled wiki**: concept pages that compile the model docs, with an index and an append-only [log](wiki/log.md). |
 | [raw/](raw/README.md) | External, citable sources only. Read-only. |
 | [inbox/](inbox/README.md) | Notes dropped for ingest, and [processed/](inbox/processed/README.md) once filed. |
-| [../templates/](../templates/) | Templates: [committee report](../templates/committee-report.md), [work item](../templates/work-item.md), [work-log session](../templates/work-log-session.md), [closing packet](../templates/closing-packet.md), [agent entry snippet](../templates/agents-md-snippet.md), and a [CI gate skeleton](../templates/ci-gate/github-actions-django-ci.yml). |
+| [../templates/](../templates/) | Templates: [committee report](../templates/committee-report.md), [work item](../templates/work-item.md), [work-log session](../templates/work-log-session.md), [closing packet](../templates/closing-packet.md), [agent entry snippet](../templates/agents-md-snippet.md), a [CI gate skeleton](../templates/ci-gate/github-actions-django-ci.yml), and a [deployment blueprint skeleton](../templates/deploy/render-blueprint.yaml). |
 
 ## Repo-level files
 

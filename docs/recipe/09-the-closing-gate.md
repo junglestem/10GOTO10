@@ -41,4 +41,6 @@ When you add a required check to the ruleset, use the **bare check-run name** �
 
 **Done when** a deliberately defective PR is stopped at the right station — for example, a seeded secret stops at the secrets scan, a failing test stops at CI, a vulnerable dependency stops at the audit — and a clean PR passes every station in order, collects its approval, and merges.
 
+This stage builds the CI half of the pipeline. The full surface — runners, merge-driven deployment, verification, the deploy watch, rollback — is walked end to end in the guide: [CI/CD — from pull request to production](../guide/cicd.md).
+
 Next: [Stage 10 — The app pattern](10-the-app-pattern.md).

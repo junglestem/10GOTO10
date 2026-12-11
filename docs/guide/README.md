@@ -9,6 +9,7 @@ How the human owner runs the factory day to day. This guide is for **operators**
 - [Reviewing a committee report](reviewing-a-committee-report.md) — what to check before you approve a plan.
 - [Reviewing a closing packet](reviewing-a-closing-packet.md) — how to make the merge decision from a packet instead of a raw diff.
 - [Adding a repo](adding-a-repo.md) — extending the fleet to a new repository.
+- [CI/CD — from pull request to production](cicd.md) — the full pipeline surface: checks and runners, merge-driven deploys, the blueprint, deploy verification and the deploy watch, rollback, environments.
 - [Troubleshooting](troubleshooting.md) — symptom, cause, fix.
 - [About](about.md) — where the model came from, credit, and how to cite it.
 
