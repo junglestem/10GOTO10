@@ -16,7 +16,7 @@ flowchart LR
 ## The stations, in order
 
 1. **Security station** — blocking, in CI, before any review. Static analysis, a dependency audit, and a secrets scan, each a required check. Mechanical issues die here, before anyone spends attention.
-2. **Review bot, first pass** — an automated reviewer clears mechanical and stylistic issues before humans and peers spend attention.
+2. **Review bot, first pass** — an automated reviewer clears mechanical and stylistic issues before humans and peers spend attention. The reference implementation uses CodeRabbit for both review-bot passes.
 3. **Holdout verification** *(advanced — specified, not yet proven in operation)* — browser-driven scenarios covering the app's core user journeys, stored outside the coding agents' edit reach. A check the builder can see and edit is a check the builder can satisfy. A holdout failure is a blocker, never a pass-by-default.
 4. **Peer review** — a seat of a different model lineage from the executing seat.
 5. **Human review** — the owner, on the [closing packet](#the-closing-packet), not on a raw diff.
