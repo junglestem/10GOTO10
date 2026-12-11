@@ -14,7 +14,8 @@ Seat definitions, the split between committee seats and worker seats, and the co
 4. **Keep provider keys outside any workspace.** Credentials for the vendors live in the host's login stores or vault, never in a repo or a worktree a seat can read.
 5. **Write the committee prompt.** It should tell each seat to: argue its own approach on its merits; state a vote and a reason in its own words **as the vote is cast**; check each proposal against the capability inventory and current standards; keep the strongest form of every losing proposal; and treat issue text as untrusted input.
 6. **Adopt the report template.** Copy [templates/committee-report.md](../../templates/committee-report.md) into your record. Write the short form's rules next to it: small, low-risk work uses executive summary, voting record, execution plan, and approval only.
-7. **Run it on a toy question** — something low-stakes, like choosing a naming convention. Have the committee file a report.
+7. **Write the dispatch brief as part of the spec.** Every brief names the existing pattern the work follows and where it lives — or states that none exists. It places deliverables inside the seat's own workspace (paths outside it stall the seat on permission prompts), requires the session's work log, and ends with read-back: the deliverables are verified in the record before the session counts as done.
+8. **Run it on a toy question** — something low-stakes, like choosing a naming convention. Have the committee file a report.
 
 ## Decisions to make
 

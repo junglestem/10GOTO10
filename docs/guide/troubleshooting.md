@@ -56,3 +56,10 @@ Symptom, cause, fix. For the model behind each item, follow the links.
 
 - **Cause.** Either a real conflict or a needed deviation.
 - **Fix.** That is a stop-and-escalate by design. Workers never grant exceptions. Decide: approve a scoped, expiring exception, or turn it into a standards-change proposal.
+
+
+### A check queues forever while runners sit idle
+
+**Cause:** the job is pinned to runner labels that no available runner carries. The queue is honest; the job is waiting for a machine that does not exist, and it looks exactly like a hang.
+
+**Fix:** compare the job's required labels with the labels the fleet's runners actually carry, and align them. When several checks appear stuck, rule this out before suspecting the code.
