@@ -1,0 +1,20 @@
+# Continuous improvement
+
+The factory is expected to find its own suboptimal stations and design them out. These are the mechanisms.
+
+- **The work log is the sensor.** Every session records send-backs, ETA misses, blockers, and rework. A station that consistently generates send-backs, blown ETAs, or rework rounds shows up in that data — which element is suboptimal is queried, not guessed. See [work log and attribution](work-log-and-attribution.md).
+- **Outcome counters keep cost honest.** Cost per merged PR is reported beside change-failure rate, escaped defects, and human touches (see [overview](overview.md)), so the factory cannot optimize the cheap variable by degrading the real one.
+- **Incidents feed planning.** Production incidents and post-deploy failures auto-file labelled work items — diagnostics bundle attached — and append to a **lessons file** that the committee chair must read at planning time. A failure changes the process, not just the code.
+- **The eval suite is the factory's regression test** *(advanced — specified, not yet proven)*. A suite of 15–25 replayed tasks, drawn from real merged PRs in the work log — including rework and failure cases — runs whenever a seat configuration, committee prompt, or reviewer config changes, so routing and metric decisions rest on measurement rather than assertion. Scoring finished runs against a versioned rubric, with verdicts stored separately from the run and the gate itself still human, is a useful shape for it. The suite also owns calibration of the risk-tiered merge criteria (see [closing gate](closing-gate.md)).
+- **The drift check.** A scheduled check compares the documentation against the ruleset, CI configuration, and review-bot configuration. Disagreements land in the needs-attention queue.
+- **The codify-the-third-repetition rule.** When an agent performs the same routine a third time, that is a signal: the routine is a candidate to be compiled into a deterministic scripted step, moving it out of the stochastic agent layer permanently. The tracked improvement metric is the deterministic share — factory operations running as scripted steps versus live agent turns — and it should climb over time.
+- **The wiki is the factory's memory.** Every repo carries the LLM wiki (front door `docs/index.md`; operating schema [wiki-schema.md](../schema/wiki-schema.md)). Sessions drop notes into `docs/inbox/` at sign-out; the ingest pass files them into the compiled wiki with citations, and each product's context brief — maintained by ingest, not re-derived per session — is read at dispatch alongside the diagnostics bundle. Lint runs on cadence: mechanical checks (broken links, orphan pages, index drift, page format) as scripts; judgment checks (contradictions, stale claims) by the conductor, surfaced to the owner as exceptions.
+- **The nightly sweep keeps the memory honest.** Work moves fast and in parallel, and the record is the safety net: each night, the day's merged work across the factory repos is swept for documentation coverage. Material changes that landed undocumented are written into the compiled wiki the same night (one PR; the owner merges), and gaps in a repo's own docs are filed as docs issues in the owning repo — never edited drive-by from outside it. The sweep reports only what it seeded or filed; a day with nothing to catch stays silent. It also checks structure: each repo against the folder standard in [the schema](../schema/README.md). The sweep never rebuilds structure itself; the fix lands as gated work in the owning repo.
+- **The pressure test re-runs.** A stress test of the design against the field is a cadence, not an event: it re-runs periodically and whenever the field moves materially, and its adopted amendments amend these docs the same way.
+
+## Rails
+
+- The committee chair reads the lessons file at planning time.
+- A configuration change is measured against the eval suite before it is trusted with live work.
+- A routine an agent performs a third time is a candidate for compiling into a deterministic step.
+- Cost is never reported without outcome counters.

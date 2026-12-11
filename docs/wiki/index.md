@@ -1,0 +1,31 @@
+# Wiki index
+
+The catalog of this wiki, read first. Each page compiles one or more documents in [../model/](../model/) and cites them. Based on Andrej Karpathy's LLM wiki pattern; operating rules are in [../schema/wiki-schema.md](../schema/wiki-schema.md).
+
+## The factory
+
+- [Factory process](factory-process.md) — the line from intake to monitor, the gate's stations in order, and where humans sit.
+- [Planning committee](planning-committee.md) — the voting peer committee, routing, and the committee report.
+- [Closing gate](closing-gate.md) — the ordered stations every PR passes, loop caps, and risk-tiered merging.
+- [Conductor and seats](conductor-and-seats.md) — the fleet's roles, seats as configurations, and trust boundaries.
+- [Human gates](human-gates.md) — the five touchpoints, what never runs unattended, and the attention budget.
+- [Work log](work-log.md) — session records, attribution, and the ledger-based cost rule.
+- [Continuous improvement](continuous-improvement.md) — sensors, lessons, the eval suite, and the third-repetition rule.
+
+## Patterns
+
+- [App architecture pattern](app-architecture-pattern.md) — modular monolith, HTMX-first, service seam, API per consumer.
+- [Pattern reuse](pattern-reuse.md) — reference implementation, derived children, standards, and exceptions.
+- [The wiki pattern](the-wiki-pattern.md) — raw, wiki, inbox, schema, and how ingest, Q&A, and lint work.
+
+## Reference
+
+- [Glossary](glossary.md) — the model's terms, each linked to its page.
+- [Log](log.md) — append-only record of wiki operations.
+
+## Other collections
+
+- [Model](../model/overview.md) — the canonical model pages these pages compile.
+- [Recipe](../recipe/README.md) — the factory bootstrap, stage by stage (`00-before-you-begin.md` through `12-run-it.md`).
+- [Guide](../guide/README.md) — how the owner runs the factory day to day.
+- [Schema](../schema/README.md) — the folder standard and wiki rules.
