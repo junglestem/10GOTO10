@@ -26,7 +26,7 @@ flowchart LR
 | **Control plane** | Runs the seats in their native harnesses: committee and conductor threads, and worker execution in isolated worktree threads. The conductor drives it through the control plane's own agent interface. |
 | **Seats** | Configurations — model × harness × effort — drawn from at least two, ideally three, distinct model lineages. Committee seats plan and vote; worker seats execute. |
 | **Deterministic layer** | Typed, repeatable workflows built once (by an agent) and then run at little or no model cost, with vaulted secrets and an audit trail. |
-| **Record** | The git host. Issues and pull requests are the coordination surface and the single source of truth. All agent communication is human-readable there. |
+| **Record** | The git host. Issues and pull requests are the coordination surface and the single source of truth. As the factory grows past one repository, the split stays clean: decisions and standards live in the record repository; work items live in the repository that owns the work. All agent communication is human-readable there. |
 | **Knowledge** | Every repo carries a compiled wiki under `docs/` — raw sources (immutable), compiled pages that cite their sources, an inbox, and a schema — entered at `docs/index.md`. Synthesis is paid once: seats read a compiled context brief at dispatch instead of rediscovering context. |
 | **Gate** | Required checks and reviews on every pull request, in a fixed order, enforced by rulesets mirrored from a versioned gate definition. See [closing gate](closing-gate.md). |
 | **Production** | Per app, by shape. Only a merge reaches it. |
