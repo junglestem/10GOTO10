@@ -10,7 +10,7 @@
 
 ## Credit
 
-The pattern is Andrej Karpathy's LLM wiki pattern, adapted for this factory. The canonical source link is an open item and is intentionally not given here.
+The pattern is Andrej Karpathy's LLM wiki pattern, adapted for this factory. The canonical source is his idea file, [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) (April 2026).
 
 ## Layers
 

@@ -6,7 +6,7 @@
 
 ## Credit
 
-The wiki layer follows the LLM wiki pattern described by Andrej Karpathy: raw sources that are never edited, a compiled wiki of linked pages that cite their sources, and a schema that tells agents how to maintain it. The canonical reference link for that pattern is to be added here. The adaptation to this factory is described in the [wiki schema](../schema/wiki-schema.md) and the [wiki pattern page](../wiki/the-wiki-pattern.md).
+The wiki layer follows the LLM wiki pattern described by Andrej Karpathy: raw sources that are never edited, a compiled wiki of linked pages that cite their sources, and a schema that tells agents how to maintain it. The canonical reference is Karpathy's [LLM Wiki idea file](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f). The adaptation to this factory is described in the [wiki schema](../schema/wiki-schema.md) and the [wiki pattern page](../wiki/the-wiki-pattern.md).
 
 ## How to cite 10GOTO10
 
