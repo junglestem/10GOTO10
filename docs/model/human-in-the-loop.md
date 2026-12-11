@@ -67,6 +67,15 @@ Times and cadences are the adopter's to set.
 | Daily factory status | Conductor (automatic) | See standing reports above |
 | Factory pulse | Conductor (automatic) | See standing reports above |
 
+## The two piles
+
+Work the factory could do collects in two piles, and the owner's throttle is the gate between them:
+
+- **Needs to be done** — candidate work, filed and visible: unscored ideas, audit findings, someday items. Filing here is free and encouraged. Nothing in this pile is dispatched, and its size is not a backlog to feel guilty about — it is the factory's memory of what might matter.
+- **Approved** — the work the owner has promoted. The fleet pulls from this pile alone.
+
+The owner throttles the factory by what they promote, never by slowing work already in flight. The conductor keeps both piles visible in the standing reports, so every promotion decision is made against the whole picture.
+
 ## The attention budget
 
 The owner's review time is budgeted like token spend. The needs-attention queue carries a **depth tripwire**: if the queue of items awaiting the owner (reports to approve, closing packets, escalations) exceeds a set depth, intake slows — fast-path routing tightens and new committee work pauses — rather than the owner's hours expanding to meet the queue. The depth and the weekly hours are the owner's to set.
