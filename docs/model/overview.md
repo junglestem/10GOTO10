@@ -43,7 +43,7 @@ flowchart LR
 
 ### The app pattern
 
-What the factory builds is a modular monolith, HTMX-first, on a reference stack of Django + HTMX + Alpine + Tailwind + Huey. Cross-app work goes through plain service functions, never view-to-view. API endpoints are added per named consumer, not per model. See [the app architecture pattern](app-architecture-pattern.md).
+What this factory builds is a modular monolith, HTMX-first, on a reference stack of Django + HTMX + Alpine + Tailwind + Huey — one app pattern, the one in use here; the model requires a declared pattern, not this one (see [the app architecture pattern](app-architecture-pattern.md)). Cross-app work goes through plain service functions, never view-to-view. API endpoints are added per named consumer, not per model. See [the app architecture pattern](app-architecture-pattern.md).
 
 ## 2. The flow
 
