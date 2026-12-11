@@ -55,4 +55,5 @@ The log is also the raw material for the factory's **eval suite** *(advanced —
 
 - **Append-only.** Corrections are new entries, never edits. The log is an audit trail, not a draft.
 - **Sessions run whenever dispatched work runs.**
+- **Minimal by default.** A session's log carries the session, its lineage, its cost, its outcome, and one line of substance. The detail lives in the pull request and the record; the log is the index that points to it.
 - **One writer per file, always the session's own agent.** The conductor writes only the closing note for a dead thread, marked as the conductor's.

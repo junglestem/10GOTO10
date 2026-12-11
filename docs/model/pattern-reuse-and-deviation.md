@@ -63,3 +63,8 @@ An exception is a sanctioned, recorded deviation from one standard, for one case
 ## Conflicts between standards
 
 Precedence between conflicting standards is not defined by the model. Interim handling: a conflict between standards is escalated as a decision item for human review — it is never resolved at worker or committee level by argument, and no subjective argument may override the pattern.
+
+
+## Removal is a change like any other
+
+Removing a capability — a feature, an integration, a page — goes through the same gate as adding one. The removal is complete when the capability is gone from the code, the configuration, the documentation, and every reference to it, and the closing packet shows the search that proves it: the capability's names and identifiers, searched across every repository it touched, returning nothing the change did not intend to leave. A reference left behind is a zombie — something that still polls, still documents, or still bills for a thing that no longer exists.
