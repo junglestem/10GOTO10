@@ -4,6 +4,7 @@ How the human owner runs the factory day to day. This guide is for **operators**
 
 ## Pages
 
+- [The journey](the-journey.md) — how one piece of work travels from idea to shipped: capture, fleshing out, scope, committee, implementation, the gate, and what is learned.
 - [Daily operation](daily-operation.md) — the five touchpoints, the merge queue, standing reports, the attention budget, reading a work-log session, tempo.
 - [Reviewing a committee report](reviewing-a-committee-report.md) — what to check before you approve a plan.
 - [Reviewing a closing packet](reviewing-a-closing-packet.md) — how to make the merge decision from a packet instead of a raw diff.
