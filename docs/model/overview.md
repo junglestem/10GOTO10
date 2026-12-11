@@ -67,6 +67,7 @@ flowchart LR
 ### Deploy and production rails
 
 - Nothing reaches production except through a merge.
+- The reference deployment platform is **Render**: each app runs as a small set of services (web, worker, scheduled jobs, private services) described by a blueprint kept in the repo, and a merge auto-deploys them. Any platform offering the same shapes serves — what the model depends on is merge-driven deploys, per-service health reporting, and secrets held in the platform, never in the repo.
 - A missed backup alerts; it never passes silently. Restore tests run on a schedule and their results sit beside backup status.
 - Where an app is a stack of parts, health is reported per level, each with its own status; the app's status rolls up, and the top line never hides which level is hurting.
 - The oversight board never fabricates a field a platform cannot honestly report.
