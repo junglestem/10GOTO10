@@ -15,7 +15,7 @@ Evidence. Until one small real item has traveled the whole line, the factory is 
 5. **Execution.** A worker seat signs in to a work-log session, builds the approved spec in an isolated worktree with dev-loop tests, opens a PR carrying `Session: <id>`, and appends progress updates.
 6. **The full gate.** Run every station in order (see [stage 9](09-the-closing-gate.md)), including a seat-assembled closing packet. Allow at least one honest send-back if the review finds one; do not manufacture a clean run.
 7. **Merge.** The owner approves from the merge queue, and the conductor says "merge now."
-8. **Deploy.** The merge deploys through whatever platform path the app uses.
+8. **Deploy.** The merge deploys through whatever platform path the app uses — on the reference platform (Render), an auto-deploy of the app's services. **Verify the deploy actually fired** and reached live: an auto-deploy that silently does not happen is a known failure shape, and its first symptom is production quietly running yesterday's merge. Trigger it manually and note the miss.
 9. **Observe.** Production reports back to the oversight board: deploy state, health, backup status. Confirm the item behaves as its acceptance criteria say.
 10. **Close out.** The worker signs out of its session; the conductor verifies. File what was learned in the lessons file and drop an inbox note for the wiki ingest.
 
