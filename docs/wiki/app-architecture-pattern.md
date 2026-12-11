@@ -1,6 +1,6 @@
 # App architecture pattern
 
-**Summary**: Apps are modular monoliths, HTMX-first, on a reference stack of Django + HTMX + Alpine + Tailwind + Huey, with a service seam between modules and APIs added per named consumer.
+**Summary**: One app pattern — not the only one. Apps are modular monoliths, HTMX-first, on a reference stack of Django + HTMX + Alpine + Tailwind + Huey, with a service seam between modules and APIs added per named consumer.
 
 **Sources**: [The app architecture pattern](../model/app-architecture-pattern.md).
 

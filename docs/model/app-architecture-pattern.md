@@ -4,6 +4,8 @@ The shape of an application the factory builds. On the pattern's **reference sta
 
 The stack is the pattern's reference stack, offered as a worked, coherent choice. The pattern's rules — modules, a service seam, composition by installed modules, API per consumer, enforcement by machinery — are what carry over if you choose another stack.
 
+**This is one app pattern, not the app pattern.** It is the pattern the factory behind 10GOTO10 runs today, published because a worked example teaches better than an abstraction. The factory model itself is stack-agnostic: what the model requires is that an adopter *has* a pattern — declared, coherent, and enforced by machinery rather than by noticing — because the committee, the review stations, and the gate all check work against it. Adopt this pattern, adapt it, or bring your own; a factory whose apps follow a different named pattern is still this factory.
+
 ## The rules
 
 - **Modules with a service seam.** Each Django app is a module. Cross-app work goes through plain functions in that app's `services.py` — never view-to-view, never reaching into another app's internals. Shared models and foreign keys across apps are normal. Business operations live in services: one obvious place to change behavior, one obvious place to test it. The seam is also what makes session work decomposable — parallel agents take one module each without colliding.

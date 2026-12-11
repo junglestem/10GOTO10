@@ -4,7 +4,7 @@
 
 ## What you are building
 
-A first application scaffolded on the factory's standing shape, with the pattern enforced by machinery. The shape is described in [the app architecture pattern](../model/app-architecture-pattern.md): a modular monolith, HTMX-first, on the reference stack of Django + HTMX + Alpine + Tailwind + Huey. This stage is where the model's claim that "a standard enforced by noticing decays; a linted one does not" becomes testable.
+A first application scaffolded on the factory's standing shape, with the pattern enforced by machinery. This stage builds the reference pattern; an adopter whose factory runs a different stack substitutes their own pattern here — what is not optional is that the pattern is declared and its seams are encoded as checks. The shape is described in [the app architecture pattern](../model/app-architecture-pattern.md): a modular monolith, HTMX-first, on the reference stack of Django + HTMX + Alpine + Tailwind + Huey. This stage is where the model's claim that "a standard enforced by noticing decays; a linted one does not" becomes testable.
 
 ## Steps
 
