@@ -101,6 +101,8 @@ flowchart LR
 
 Cost is never reported without outcome counters: a cheap configuration that ships defects must read as expensive in the same glance.
 
+A note on running cost: what a factory costs to run varies widely — with the models chosen, the seat configurations, and how much runs in parallel — so this model publishes no figures. Two shapes hold regardless of the bill: a single long-running thread is the largest unit of spend, so checkpoint and restart marathon sessions instead of letting them grow; and parallel seats multiply spend roughly linearly, which is one more reason the planning budget is spent deliberately. Cost per merged PR is the number that says whether the factory is getting cheaper or dearer per shipped change.
+
 ## Where next
 
 [Planning committee](planning-committee.md) · [Closing gate](closing-gate.md) · [Human in the loop](human-in-the-loop.md) · [Agent fleet](agent-fleet.md) · [Work log and attribution](work-log-and-attribution.md) · [Continuous improvement](continuous-improvement.md) · [App architecture pattern](app-architecture-pattern.md) · [Pattern reuse and deviation](pattern-reuse-and-deviation.md)

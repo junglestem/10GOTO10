@@ -36,6 +36,7 @@ The control plane is the program that runs your seats. It conducts each seat in 
 - Which approval mode each thread type gets.
 - Where usage is recorded and which seats need a separate ledger source.
 - How long the conductor's credential lasts and who renews it.
+- Keep one register of everything that expires — credentials, secrets, certificates — each entry with its renewal owner and a reminder set *before* the date. The factory surfaces an expiry before it bites, never after.
 
 ## Pitfalls
 
