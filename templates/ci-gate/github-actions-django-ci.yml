@@ -1,0 +1,44 @@
+# CI gate template — Django apps (GitHub Actions syntax)
+#
+# Copy into the app repo as .github/workflows/ci.yml. Runs the app's Django
+# test suite on every pull request; this is one of the required checks the
+# main ruleset enforces before merge.
+#
+# Required-check naming: the ruleset's required context must be the BARE
+# check-run name — here, `test` — not the form the checks list prints
+# ("CI / test"). Keep job ids stable and list the bare names in your gate
+# definition.
+#
+# Notes:
+# - Pin Python to the version your project declares.
+# - This skeleton assumes the settings default to SQLite, so CI needs no
+#   database service. Add services per app if yours needs them.
+# - Dependencies install from requirements.txt.
+# - If an app needs secrets or services in CI, add them per app — never commit
+#   secret values; use the CI system's secret store.
+# - Add the security station as further jobs beside `test`: static analysis,
+#   a dependency audit, and a secrets scan, each a separate required check.
+
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run test suite
+        run: python manage.py test
