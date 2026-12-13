@@ -73,6 +73,12 @@ CI capacity is factory-floor capacity: when checks queue, everything downstream 
 
 **Fix:** Add runner processes on the existing hosts before reaching for new hardware — a host usually has idle cores long before it runs out of runner slots. Register each runner with the full label set its jobs pin (see the label bottleneck below). Registration tokens require an admin-capable credential the machine account does not hold; the owner mints them, and they are short-lived and not machine-bound, so one host's owner login can mint for another. Watch the real ceilings as the fleet grows: host memory (the test job is the heavy one) and scratch space (see below). When a host itself is the ceiling, resize it — memory first.
 
+### Balance seats by measured load
+
+**Problem:** Seat placement by habit or repo affinity piles work onto one host while the other idles — and the right answer flips fast. A standing "prefer host B" rule can make that host the bottleneck within hours of a busy day, while the other host, freshly resized, sits nearly idle.
+
+**Fix:** Before launching any new thread, check the current load on each host and place the seat on the lighter one; repo affinity is a tiebreaker only. Re-check at every dispatch rather than once a day: measured load, not a standing preference, decides placement.
+
 ### The test job is the long pole
 
 **Problem:** Of the concurrent check jobs, the test suite runs several times longer than the security jobs, so every pull request's cycle time is the test job's time — and every rebase re-pays it in full.
