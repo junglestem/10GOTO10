@@ -16,9 +16,9 @@ flowchart LR
 ## The stations, in order
 
 1. **Security station** — blocking, in CI, before any review. Static analysis, a dependency audit, and a secrets scan, each a required check. Mechanical issues die here, before anyone spends attention.
-2. **Review bot, first pass** — an automated reviewer clears mechanical and stylistic issues before humans and peers spend attention. The reference implementation uses CodeRabbit for both review-bot passes.
+2. **Review bot, first pass** — an automated reviewer clears mechanical and stylistic issues before humans and peers spend attention. Both passes are one role: an automated reviewer that comments on the pull request. CodeRabbit is a reference choice; any reviewer that can run both passes fills the role. The gate depends on the two passes, not on one vendor.
 3. **Holdout verification** *(advanced — specified, not yet proven in operation)* — browser-driven scenarios covering the app's core user journeys, stored outside the coding agents' edit reach. A check the builder can see and edit is a check the builder can satisfy. A holdout failure is a blocker, never a pass-by-default.
-4. **Peer review** — a seat of a different model lineage from the executing seat.
+4. **Peer review** — a seat of a different model lineage from the executing seat. This station is full strength. It is not sampled, skipped for small changes, or made advisory.
 5. **Human review** — the owner, on the [closing packet](#the-closing-packet), not on a raw diff.
 6. **Review bot, final pass** — re-checks whatever the review rounds changed. Fix-ups made after peer review are the least-reviewed code in the pipeline, and the final pass guards exactly that seam.
 7. **Merge** — the ruleset requires a pull request, required checks green, and no force pushes. Approval is the owner's, or, for a qualifying fast-path item, a risk-tiered approver check (below).
@@ -39,7 +39,7 @@ Send-backs are capped at **three rounds per PR**. On the third send-back the ite
 
 ## Peer review across lineages
 
-The peer reviewer differs in model lineage from the executing seat. A single lineage reviewing its own output shares its blind spots; a different lineage is the cheapest independent check available.
+The peer reviewer differs in model lineage from the executing seat. A single lineage reviewing its own output shares its blind spots; a different lineage is what makes the check independent. Peer review is a full-strength station of the gate, never an optimization target: it is not sampled, skipped, or weakened when the queue is long. Risk-tiered merging, below, does not skip it.
 
 ## The closing packet
 

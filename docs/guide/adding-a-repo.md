@@ -19,7 +19,7 @@ How to extend the fleet to a new repository. The model rules are in [agent fleet
 
 ## Done when
 
-A machine-account pull request in the new repo is blocked from merging until the required checks are green and an approval is on record; the wiki front door resolves every collection; and a session log for the first item resolves from its `Session:` ID.
+A machine-account pull request in the new repo is blocked from merging until the required checks are green and an approval is on record; the wiki front door resolves every collection; and the first item's record is its pull request, the review verdict comments on it, and its place in the queue — not a session log.
 
 ## Pitfalls
 

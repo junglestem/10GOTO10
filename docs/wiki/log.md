@@ -2,6 +2,12 @@
 
 Append-only record of wiki operations. Each entry carries the date, the source, and what changed. Corrections are new entries, never edits.
 
+## 2026-12-15 — Docs currency
+
+- **Source**: owner rulings on the work record, the closing gate, dispatch, and stacked merges. No new raw source.
+- **Pages updated**: [work record](work-log.md) (seats do not file work logs; the pull request, review verdict comments, and queue state are the record), [closing gate](closing-gate.md) (peer review at full strength; review bot is a role), [factory process](factory-process.md) (station names aligned to the gate), [planning committee](planning-committee.md) and [conductor and seats](conductor-and-seats.md) (dispatch by measured load and capability across lineages), [glossary](glossary.md), [index](index.md).
+- **Flagged, not rewritten**: [continuous improvement](../model/continuous-improvement.md) (work log as sensor, eval corpus, inbox notes at sign-out) and its wiki compilation; [pattern reuse](../model/pattern-reuse-and-deviation.md) (conformance attested at work-log sign-out); [agent fleet](../model/agent-fleet.md) (seat scoring and the container-tier trigger still cite the work log) and the same scoring sentence on [conductor and seats](conductor-and-seats.md); [overview](../model/overview.md) feedback row and the cost-per-merged-PR metric, which still sum sessions. The ruling does not name replacements for those.
+
 ## 2026-12-11 — Seed ingest
 
 - **Source ingested**: the model pages in [../model/](../model/) (overview, planning committee, closing gate, human in the loop, agent fleet, work log and attribution, continuous improvement, app architecture pattern, pattern reuse and deviation) and the factory process diagram draft.

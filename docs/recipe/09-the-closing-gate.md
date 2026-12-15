@@ -11,8 +11,8 @@ The fixed sequence every PR passes before merge, enforced by machinery rather th
 1. **Write the gate definition.** Create a versioned file in the repo that lists the stations, their order, and the required check names as data: security station, review bot first pass, holdout verification, peer review, human review, review bot final pass, merge. Prose describes the gate; this file defines it.
 2. **Add the CI workflow.** Start from [../../templates/ci-gate/github-actions-django-ci.yml](../../templates/ci-gate/github-actions-django-ci.yml) (the template is a reference; adapt it to your stack). The application's test suite runs on every PR.
 3. **Add the blocking security station.** Three separate jobs, each a required check, running before any review: **static analysis**, a **dependency audit**, and a **secrets scan**. Give each a stable job id.
-4. **Wire the review bot, two passes.** First pass clears mechanical issues before anyone spends attention. The final pass re-checks whatever the review rounds changed, because fix-ups after peer review are the least-reviewed code in the pipeline. The reference implementation uses **CodeRabbit** as the review bot; any automated reviewer that comments on the pull request and can run both passes fills the role — the gate depends on the two passes, not the vendor.
-5. **Set up peer review across lineages.** The peer reviewer is a seat from a different model lineage than the executing seat. Make the gate refuse an approval from the executor's own lineage.
+4. **Wire the review bot, two passes.** First pass clears mechanical issues before anyone spends attention. The final pass re-checks whatever the review rounds changed, because fix-ups after peer review are the least-reviewed code in the pipeline. CodeRabbit is a reference choice. Any automated reviewer that comments on the pull request and can run both passes fills the role — the gate depends on the two passes, not one vendor.
+5. **Set up peer review across lineages, at full strength.** The peer reviewer is a seat from a different model lineage than the executing seat. Make the gate refuse an approval from the executor's own lineage. Peer review is a station of the gate, never an optimization target: do not sample it, skip it for small changes, or make it advisory. Risk-tiered merging does not skip it.
 6. **Add holdout verification (ADVANCED).** Browser-driven scenarios for the app's core user journeys, stored where the coding agents cannot read or edit them, with failure as a hard blocker. Specified but not yet proven in operation: adopt it after the baseline gate is working, and expect to learn things the model does not yet say.
 7. **Define the human closing packet.** Use [../../templates/closing-packet.md](../../templates/closing-packet.md). A seat assembles one packet per PR: what changed and why, gate history, verification evidence, open risks. The owner decides on the packet, not on a raw diff.
 8. **Mirror the gate into the ruleset.** On `main`: a pull request is required, the required checks are green, no force pushes, and an approval is required. Generate or hand-copy the required-check list from the gate definition so the two cannot disagree.
@@ -36,6 +36,7 @@ When you add a required check to the ruleset, use the **bare check-run name** �
 - A security station that is advisory instead of blocking.
 - Holdout scenarios stored where the builder can edit them: a check the builder can edit is a check the builder can satisfy.
 - Peer review by the same lineage as the executor.
+- Treating peer review as the step to weaken when rebases pile up. Leave it at full strength.
 - No exit on the send-back loop.
 - Documenting a pull-request preview step you do not have. The gate has none.
 

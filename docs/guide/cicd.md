@@ -77,7 +77,7 @@ CI capacity is factory-floor capacity: when checks queue, everything downstream 
 
 **Problem:** Seat placement by habit or repo affinity piles work onto one host while the other idles — and the right answer flips fast. A standing "prefer host B" rule can make that host the bottleneck within hours of a busy day, while the other host, freshly resized, sits nearly idle.
 
-**Fix:** Before launching any new thread, check the current load on each host and place the seat on the lighter one; repo affinity is a tiebreaker only. Re-check at every dispatch rather than once a day: measured load, not a standing preference, decides placement.
+**Fix:** Before launching any new thread, check the current load on each host and place the seat on the lighter one; repo affinity is a tiebreaker only. Re-check at every dispatch rather than once a day: measured load, not a standing preference, decides placement. Which lineage and configuration takes the work is the same dispatch: measured load and capability, across the lineages the factory runs. A standing preference for one vendor is not a dispatch rule.
 
 ### The test job is the long pole
 
@@ -89,7 +89,7 @@ CI capacity is factory-floor capacity: when checks queue, everything downstream 
 
 **Problem:** Wave-style work — many pull requests from one effort — tends to touch the same shared registry files: a module index, its tests, its notices, its docs. Every merge then knocks the remaining pull requests into conflict, every rebase re-fires the whole check set, and demand, not capacity, becomes half the queueing.
 
-**Fix:** Stay the course on short-lived waves. Do not build integration branches or refactor the registry for a wave that drains in days — that is more work than the contention costs. Hold low-priority pull requests out of the churn by an owner ruling instead of burning fix rounds rebasing them daily, and rebase the held set once against the settled main. Resolve conflicts on the shared files by union: both sides' entries survive. Reserve batching and integration branches for genuinely long-lived parallel work, where the arithmetic reverses.
+**Fix:** When stacked pull requests share files, drain them serially. Rebase one onto main, merge it, then rebase the next onto the new main. Do not batch those rebases, and do not resolve the shared files by taking both sides in one merge. Do not build an integration branch for a short-lived wave.
 
 ### Scratch space exhaustion kills jobs silently
 
@@ -105,9 +105,9 @@ CI capacity is factory-floor capacity: when checks queue, everything downstream 
 
 ### Collateral pushes invalidate reviewed heads
 
-**Problem:** A review verdict and a green check run are evidence about one exact head. Anything that pushes to the pull request's branch after that evidence lands — a session record committed by the reviewer is the classic case — moves the head and voids both, restarting the cycle. The push costs the pipeline a full round and buys the record nothing it reads later.
+**Problem:** A review verdict and a green check run are evidence about one exact head. Anything that pushes to the pull request's branch after that evidence lands — a bookkeeping commit by the reviewer is the classic case — moves the head and voids both, restarting the cycle. The push costs the pipeline a full round and buys the record nothing it reads later.
 
-**Fix:** A review seat never pushes to the branch it reviews. Its verdict is a comment naming the head it reviewed, and that comment is the record. Session bookkeeping, where a factory keeps it at all, lives off the pull request branch. The pull request, its verdict comments, and the queue's state are the record of the work.
+**Fix:** A review seat never pushes to the branch it reviews. Its verdict is a comment naming the head it reviewed, and that comment is the record. Seats do not file a work log on the branch or anywhere else. The pull request, its verdict comments, and the queue's state are the record of the work.
 
 ### Peer review is load-bearing
 

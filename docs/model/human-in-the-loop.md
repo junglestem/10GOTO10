@@ -2,7 +2,7 @@
 
 The factory is not unattended. A human is in the loop at the front (the owner approves the plan), in the middle (the owner reviews a closing packet at the gate), and at the end (a human answers for what ships). Everything between those points runs on rails and reports to the oversight board.
 
-The owner is "fire-and-forget": the owner should never have to hold a follow-up in their head. The oversight processes — work logs, the closing gate, standing reports — are the safety net that makes that safe.
+The owner is "fire-and-forget": the owner should never have to hold a follow-up in their head. The oversight processes — the work record (the pull request, its review verdict comments, and the queue state), the closing gate, standing reports — are the safety net that makes that safe.
 
 ## The front door
 
@@ -43,11 +43,11 @@ Approvals surface in the front-door chat, in one place.
 
 ## The merge queue
 
-The conductor owns the merge queue. A pull request is not clear until the conductor says **"merge now,"** and the call carries its place in the order. Merge order is set to deconflict work in flight: PRs that touch the same ground merge in the order that avoids rework, and parallel work on the same files is serialized or deliberately stacked with the order named up front. The owner merges from the queue, never from the raw PR list.
+The conductor owns the merge queue. A pull request is not clear until the conductor says **"merge now,"** and the call carries its place in the order. Merge order is set to deconflict work in flight: pull requests that touch the same ground merge in the order that avoids rework, and parallel work on the same files is serialized. When stacked pull requests share files, the practice is serial: rebase one onto main, merge it, then rebase the next onto the new main. The owner merges from the queue, never from the raw PR list.
 
 ## What the owner does not hear
 
-Rework traffic: rebases, fix rounds, review rounds, thread completions. Silence means everyone is working on their respective tasks. If the owner is waiting on something and does not see it, they ask — the absence of a message is never a dropped thread; the watch and the work logs hold the state.
+Rework traffic: rebases, fix rounds, review rounds, thread completions. Silence means everyone is working on their respective tasks. If the owner is waiting on something and does not see it, they ask — the absence of a message is never a dropped thread; the pull request, its review verdict comments, and the queue state hold the record.
 
 ## Standing reports
 

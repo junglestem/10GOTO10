@@ -17,7 +17,7 @@ By the time a pull request reaches you, it has passed the security station, the 
 4. **Rework.** How many send-backs? Were the fix-ups re-checked by the final review-bot pass? Fix-ups are the least-reviewed code in the pipeline.
 5. **Open risks.** Decide each: accept, require a follow-up work item, or block the merge.
 6. **Sensitive surfaces.** Database migrations, authentication, payments, credentials, new external integrations — these always deserve your own attention.
-7. **Pattern and conformance.** The work-log sign-out should attest conformance to the standards or name the exception relied on.
+7. **Pattern and conformance.** The pull request should attest conformance to the standards or name the exception relied on. There is no work-log sign-out to check.
 8. **Revertibility.** Could this merge be cleanly reverted if it goes wrong?
 
 ## Decisions

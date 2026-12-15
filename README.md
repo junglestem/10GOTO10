@@ -11,10 +11,10 @@
 10GOTO10 describes a way to run a software factory in which AI agents do the cognitive work *between* deterministic stages:
 
 - **A planning committee** — three or four AI seats from different model lineages argue competing approaches and vote, with their reasons captured as they happen. The output is a committee report a human approves before anything is built.
-- **A deterministic closing gate** — every change passes the same stations in the same order (security checks, independent review, verification, peer review, human review, final review) before it can merge. The order is data in a versioned definition, not prose.
+- **A deterministic closing gate** — every change passes the same stations in the same order (security checks, automated review bot pass, holdout verification, peer review, human review, review-bot final pass) before it can merge. Peer review is a full-strength station, never an optimization target. The order is data in a versioned definition, not prose.
 - **A human in the loop** — the owner approves the plan at the front, reviews a closing packet at the gate, and answers for what ships. Everything between runs on rails and reports.
 
-Around those sit the supporting parts: a conductor that is the single front door, a fleet of seats run by a control plane, a work log that joins assignment to outcome, a compiled wiki in every repo (the LLM-wiki pattern), an app architecture pattern, and disciplines for reusing the pattern and flagging deviations.
+Around those sit the supporting parts: a conductor that is the single front door, a fleet of seats from several model lineages dispatched by measured load and capability, a work record (the pull request, its review verdict comments, and the queue state — no seat files a work log), a compiled wiki in every repo (the LLM-wiki pattern), an app architecture pattern, and disciplines for reusing the pattern and flagging deviations.
 
 ## What is in the repo
 
@@ -25,7 +25,7 @@ Around those sit the supporting parts: a conductor that is the single front door
 ├── NOTICE           attribution
 ├── CONTRIBUTING.md  how changes to the model arrive
 ├── AGENTS.md        entry point for agents working in this repo
-├── templates/       committee report, work item, work-log session, closing packet,
+├── templates/       committee report, work item, retired work-log notice, closing packet,
 │                    agent-entry snippet, CI gate skeleton
 └── docs/
     ├── index.md     front door — links every collection

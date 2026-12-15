@@ -5,7 +5,7 @@
 
 - **PR:** <link>
 - **Work item:** <link> · **Committee report:** <link, or "fast path">
-- **Session:** <session-id> (and any rework sessions)
+- **Authoring seat:** <seat that opened the PR>
 - **Lane:** fast path · full committee
 - **Send-back rounds so far:** <0–3> of 3
 

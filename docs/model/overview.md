@@ -24,7 +24,7 @@ flowchart LR
 | **Conductor** | The single front door: intake, committee chair, dispatch, reporting. Not a worker seat. See [agent fleet](agent-fleet.md). |
 | **Edge** | An always-on listener for webhooks, schedules, and alerts. It hands events to the conductor or fires a deterministic workflow; it never prompts workers directly. |
 | **Control plane** | Runs the seats in their native harnesses: committee and conductor threads, and worker execution in isolated worktree threads. The conductor drives it through the control plane's own agent interface. |
-| **Seats** | Configurations — model × harness × effort — drawn from at least two, ideally three, distinct model lineages. Committee seats plan and vote; worker seats execute. |
+| **Seats** | Configurations — model × harness × effort — drawn from at least two, ideally three, distinct model lineages. The conductor dispatches across those lineages by measured load and capability. Committee seats plan and vote; worker seats execute. |
 | **Deterministic layer** | Typed, repeatable workflows built once (by an agent) and then run at little or no model cost, with vaulted secrets and an audit trail. |
 | **Record** | The git host. Issues and pull requests are the coordination surface and the single source of truth. As the factory grows past one repository, the split stays clean: decisions and standards live in the record repository; work items live in the repository that owns the work. All agent communication is human-readable there. |
 | **Knowledge** | Every repo carries a compiled wiki under `docs/` — raw sources (immutable), compiled pages that cite their sources, an inbox, and a schema — entered at `docs/index.md`. Synthesis is paid once: seats read a compiled context brief at dispatch instead of rediscovering context. |
@@ -59,7 +59,7 @@ flowchart LR
 | 1. Intake & triage | Work arrives as a filed work item; the conductor routes it to the fast path or the full committee path. | [planning committee](planning-committee.md) |
 | 2. Planning | A voting peer committee argues competing approaches and votes; the output is a committee report. | [planning committee](planning-committee.md) |
 | 3. Approval | The owner approves the report as written or as amended. Nothing dispatches before this. | [human in the loop](human-in-the-loop.md) |
-| 4. Execution | A worker seat builds the approved spec in an isolated worktree, inside a work-log session. | [agent fleet](agent-fleet.md), [work log](work-log-and-attribution.md) |
+| 4. Execution | A worker seat builds the approved spec in an isolated worktree. The pull request is the record of the work; no seat files a work log. | [agent fleet](agent-fleet.md), [the work record](work-log-and-attribution.md) |
 | 5. The gate | Every PR passes the same stations in the same order, then merges. | [closing gate](closing-gate.md) |
 | 6. Deploy & production | A merge deploys. Production reports back to the oversight board. | below |
 | 7. Feedback & improvement | Incidents file work items; the work log is the sensor; lessons change the process. | [continuous improvement](continuous-improvement.md) |
@@ -82,7 +82,7 @@ flowchart LR
 - No dispatch without an approved committee report.
 - The gate order lives in a versioned definition, not in prose.
 - A check the builder can see and edit is a check the builder can satisfy.
-- Work is not started until its session record exists.
+- No seat files a work log. The pull request, its review verdict comments, and the queue state are the record.
 - A failure changes the process, not just the code.
 
 ## 4. Operating envelope and headline metrics
@@ -106,4 +106,4 @@ A note on running cost: what a factory costs to run varies widely — with the m
 
 ## Where next
 
-[Planning committee](planning-committee.md) · [Closing gate](closing-gate.md) · [Human in the loop](human-in-the-loop.md) · [Agent fleet](agent-fleet.md) · [Work log and attribution](work-log-and-attribution.md) · [Continuous improvement](continuous-improvement.md) · [App architecture pattern](app-architecture-pattern.md) · [Pattern reuse and deviation](pattern-reuse-and-deviation.md)
+[Planning committee](planning-committee.md) · [Closing gate](closing-gate.md) · [Human in the loop](human-in-the-loop.md) · [Agent fleet](agent-fleet.md) · [The work record and attribution](work-log-and-attribution.md) · [Continuous improvement](continuous-improvement.md) · [App architecture pattern](app-architecture-pattern.md) · [Pattern reuse and deviation](pattern-reuse-and-deviation.md)

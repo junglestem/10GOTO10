@@ -4,7 +4,7 @@
 
 **Sources**: [Overview](../model/overview.md), [planning committee](../model/planning-committee.md), [closing gate](../model/closing-gate.md), [human in the loop](../model/human-in-the-loop.md), [agent fleet](../model/agent-fleet.md), [work log and attribution](../model/work-log-and-attribution.md), [continuous improvement](../model/continuous-improvement.md), [app architecture pattern](../model/app-architecture-pattern.md), [pattern reuse and deviation](../model/pattern-reuse-and-deviation.md).
 
-**Last updated**: 2026-12-11
+**Last updated**: 2026-12-15
 
 ---
 
@@ -37,9 +37,10 @@
 - **Record** — the git host as coordination surface and source of truth. See [overview](../model/overview.md).
 - **Reference implementation** — the app that demonstrates every standard. See [pattern reuse and deviation](../model/pattern-reuse-and-deviation.md).
 - **Seat** — a model × harness × effort configuration. See [agent fleet](../model/agent-fleet.md).
-- **Session / sign-in / sign-out** — one agent on one work item in one seat, opened and closed in the work log. See [work log and attribution](../model/work-log-and-attribution.md).
+- **Session / sign-in / sign-out** — retired. Seats do not file work logs. See [the work record](../model/work-log-and-attribution.md).
 - **Third-repetition rule** — a routine an agent performs a third time is compiled into a deterministic step. See [continuous improvement](../model/continuous-improvement.md).
 - **Work item** — one issue sized for one session to clear. See [planning committee](../model/planning-committee.md).
+- **Work record** — the pull request, its review verdict comments, and the queue state. Attribution is pull-request authorship and review comments. See [the work record](../model/work-log-and-attribution.md).
 
 ## Related pages
 

@@ -4,7 +4,7 @@
 
 **Sources**: [The agent fleet](../model/agent-fleet.md), [the factory model overview](../model/overview.md).
 
-**Last updated**: 2026-12-11
+**Last updated**: 2026-12-15
 
 ---
 
@@ -18,7 +18,7 @@
 
 ## Seats
 
-A seat is a configuration (model × harness × effort), drawn from at least two and ideally three lineages. Committee seats plan and vote; worker seats execute approved specs. Configurations are scored by outcomes in the work log, not by token price.
+A seat is a configuration (model × harness × effort), drawn from at least two and ideally three lineages, each in its native harness. The conductor dispatches across those lineages by measured load and capability, not by a standing preference for one vendor. Committee seats plan and vote; worker seats execute approved specs. Configurations are scored by outcomes in the work log, not by token price.
 
 Carry-over lessons: authenticate seats through each vendor's command-line login first; approval enforcement is per tool class, not per seat; check that each seat actually reports usage; a client-side permission cap is per-device unless the control plane enforces policy server-side.
 
@@ -29,7 +29,7 @@ The host is reachable only over a private network. The fleet works as a machine 
 ## Related pages
 
 - [Planning committee](planning-committee.md)
-- [Work log](work-log.md)
+- [Work record](work-log.md)
 - [Human gates](human-gates.md)
 - [Factory process](factory-process.md)
 - [Glossary](glossary.md)

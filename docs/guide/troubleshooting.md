@@ -12,15 +12,15 @@ Symptom, cause, fix. For the model behind each item, follow the links.
 - **Cause.** Usually a pending approval. Approval enforcement is per tool class, not per seat: shell commands and writes ask; native reads do not. Some seats trigger many more approvals for the same task.
 - **Fix.** Answer the approval in the client (approvals are never answered by agents). If one seat constantly stalls, count it as a human-touches problem and re-evaluate its mode or configuration — auto-accept only inside isolated worktrees. See [agent fleet](../model/agent-fleet.md).
 
-## A thread died and its session is still open
+## A thread died with work still open
 
-- **Cause.** The agent crashed or was stopped before signing out.
-- **Fix.** The conductor closes the session with a note saying exactly that, marked as the conductor's. The log is append-only; nobody edits the agent's entries. See [work log](../model/work-log-and-attribution.md).
+- **Cause.** The agent crashed or was stopped before the pull request was finished or reviewed.
+- **Fix.** The conductor records that on the pull request or in the queue. Nobody files a work log, and a reviewer does not push a closing commit onto the branch. See [the work record](../model/work-log-and-attribution.md).
 
-## A PR has no `Session:` ID
+## A pull request does not show which seat did the work
 
-- **Cause.** Work started without a sign-in, or the PR body omitted the line.
-- **Fix.** This is a process exception, surfaced on the oversight board. Have the conductor locate the session (or open a retroactive one with a note) and amend the PR body. Unattributed work must not be silently absorbed.
+- **Cause.** Authorship does not identify the seat, or a review comment does not name the seat that wrote it.
+- **Fix.** Attribution is pull-request authorship and review comments. This is a process exception, surfaced on the oversight board. Do not open a session file to paper over it. Unattributed work must not be silently absorbed.
 
 ## A PR hit the send-back cap
 
@@ -40,17 +40,17 @@ Symptom, cause, fix. For the model behind each item, follow the links.
 ## Cost shows a seat as blind or zero
 
 - **Cause.** Some seat integrations do not report usage or model into the control plane, so the usage view is empty for that seat.
-- **Fix.** Check per seat that usage is recorded before relying on the ledger for it. Where it is not, read the seat's own session ledger directly. Never fill the gap with self-reported figures. See [work log](../model/work-log-and-attribution.md).
+- **Fix.** Check per seat that usage is recorded before relying on the ledger for it. Where it is not, read the seat's own session ledger directly. Never fill the gap with self-reported figures. See [the work record](../model/work-log-and-attribution.md).
 
 ## Documentation and the reference implementation disagree
 
 - **Cause.** One of them drifted.
 - **Fix.** This is a defect. Work that touches the disagreement stops and escalates to you; neither side wins by default. Decide which is right, then have the losing side fixed. See [pattern reuse and deviation](../model/pattern-reuse-and-deviation.md).
 
-## An ETA looks stale
+## Someone is looking for a session ETA
 
-- **Cause.** The as-of time on the last progress update is old.
-- **Fix.** An ETA is an estimate with its basis and its age, never a commitment. Ask the conductor for a fresh update. If the thread is blocked, the entry should name the blocker; if it is dead, see above.
+- **Cause.** Progress ETAs used to live in work-log updates. Seats no longer file those.
+- **Fix.** Readiness and blockers are the queue state and the pull request. Do not open a session file to hold an ETA. If the thread is dead, see above. See [the work record](../model/work-log-and-attribution.md).
 
 ## A worker says a standard blocks the task
 

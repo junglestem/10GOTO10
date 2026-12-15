@@ -7,7 +7,7 @@ When you finish you have:
 - a record (a git host with a rule-bound `main`) and a machine account the fleet works as;
 - an always-on fleet host and a control plane running seats from distinct model lineages;
 - a planning committee, a conductor, an edge, and a deterministic layer;
-- a compiled wiki in every repo, a work log, and a closing gate;
+- a compiled wiki in every repo, a work record (the pull request, its review verdict comments, and the queue state — no seat files a work log), and a closing gate;
 - one app scaffolded on the [app architecture pattern](../model/app-architecture-pattern.md); and
 - one real change taken from a work item to production through all of it.
 
@@ -27,7 +27,7 @@ For the concepts behind each stage, read the [model](../model/overview.md). For 
 | 5 | [The conductor](05-the-conductor.md) | The single front door and its rules | Baseline |
 | 6 | [The edge and the deterministic layer](06-the-edge-and-the-deterministic-layer.md) | An event listener and scripted workflows | Baseline |
 | 7 | [The knowledge layer](07-the-knowledge-layer.md) | The compiled wiki in every repo | Baseline |
-| 8 | [The work record](08-the-work-record.md) | Session logs, session IDs in PRs, a cost ledger | Baseline |
+| 8 | [The work record](08-the-work-record.md) | Pull request, review verdict comments, and queue state as the record | Baseline |
 | 9 | [The closing gate](09-the-closing-gate.md) | CI, security station, review bot, peer review, human packet | Baseline (holdout verification: advanced) |
 | 10 | [The app pattern](10-the-app-pattern.md) | One app on the modular-monolith pattern with enforcing checks | Baseline |
 | 11 | [The first end-to-end run](11-the-first-end-to-end-run.md) | One small real item, intake to production | Baseline |
@@ -54,6 +54,6 @@ Three things are advanced:
 2. **The eval suite**: replayed tasks that measure whether a configuration change helps or hurts.
 3. **Per-task container isolation** for worker seats, as a tier above isolated worktrees.
 
-Build the baseline first. Add an advanced part when your own work log shows you need it, and treat the first run as an experiment. Where this recipe describes an advanced part, it says so.
+Build the baseline first. Add an advanced part when your own record shows you need it, and treat the first run as an experiment. Where this recipe describes an advanced part, it says so.
 
 Next: [Stage 0 — Before you begin](00-before-you-begin.md)

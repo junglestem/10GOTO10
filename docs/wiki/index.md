@@ -9,7 +9,7 @@ The catalog of this wiki, read first. Each page compiles one or more documents i
 - [Closing gate](closing-gate.md) — the ordered stations every PR passes, loop caps, and risk-tiered merging.
 - [Conductor and seats](conductor-and-seats.md) — the fleet's roles, seats as configurations, and trust boundaries.
 - [Human gates](human-gates.md) — the five touchpoints, what never runs unattended, and the attention budget.
-- [Work log](work-log.md) — session records, attribution, and the ledger-based cost rule.
+- [Work record](work-log.md) — the pull request, review verdict comments, and queue state; seats do not file work logs.
 - [Continuous improvement](continuous-improvement.md) — sensors, lessons, the eval suite, and the third-repetition rule.
 
 ## Patterns

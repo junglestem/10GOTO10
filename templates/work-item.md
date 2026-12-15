@@ -52,5 +52,5 @@ title: ""
 ## Execution record
 
 <!-- Filled during work, not at creation.
-     Session: <work-log session id>
+     No work-log session. The pull request, its review comments, and the queue are the record.
      PR: <link, when opened> -->
