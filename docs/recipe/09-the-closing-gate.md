@@ -20,6 +20,12 @@ The fixed sequence every PR passes before merge, enforced by machinery rather th
 10. **Add the drift check.** A scheduled job compares the gate definition and the docs against the live ruleset, CI configuration, and review-bot configuration; disagreements land in the needs-attention queue.
 11. **Leave risk-tiered merging off.** It is optional. Its criteria (fast-path routing, diff under a PR-size cap, no migrations, no auth/payments/credentials surface, no new external integrations; approver check by a different lineage; cleanly revertible; packet reviewed after the fact) need a track record to calibrate. Enable it later, deliberately (see [stage 12](12-run-it.md)).
 
+## Schedule verification
+
+When CI takes longer than coding, let it set the pace. Freeze the PR head while CI runs. Push fixes after a failure, in one batch, because every head change restarts verification. While checks run, workers can write ahead locally on an in-flight PR or work on disjoint surfaces. Give each shared surface one push-and-verify turn at a time.
+
+When a merge conflicts with a stack of PRs touching the same files, rebase the first onto main and take it through the gate and merge. Rebase the next onto the new main and repeat. See [scheduling](../model/agent-fleet.md#scheduling).
+
 ## The bare-check-run-name gotcha
 
 When you add a required check to the ruleset, use the **bare check-run name** — the job's own name, character for character. The checks list on a PR prints the workflow's display name in front of the job, such as `CI / tests`, but the check run itself is named `tests`. A ruleset context copied from the printed `CI / tests` form never matches, so the requirement sits pending even after the job is green. Put the bare names in the gate definition and note the rule in the workflow's header comment.

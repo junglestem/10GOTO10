@@ -69,7 +69,7 @@ flowchart LR
 
 ## Seats
 
-A **seat** is a configuration: model × harness × effort. Seats are drawn from at least two, ideally three, distinct model lineages, each running in its native harness under the control plane. The conductor dispatches across those lineages by measured load and capability, not by a standing preference for one vendor. Roster is chosen directly, not by a bake-off; configurations are scored by outcomes in the work log (see [work log](work-log-and-attribution.md)), not by token price.
+A **seat** is a configuration: model × harness × effort. Seats are drawn from at least two, ideally three, distinct model lineages, each running in its native harness under the control plane. The conductor dispatches across those lineages by measured load and capability, not by a standing preference for one vendor. Roster is chosen directly, not by a bake-off; configurations are scored by outcomes in [the work record](work-log-and-attribution.md), not by token price.
 
 - **Committee seats** plan and vote, as threads. They do not work as builders on the item they planned.
 - **Worker seats** execute approved specs. The conductor chooses the configuration by measured load and capability.
@@ -81,6 +81,15 @@ Lessons about running seats under a control plane that carry across implementati
 - **Approval enforcement is per tool class, not per seat.** Shell commands and file writes ask; native read tools do not. Seats differ in how many approvals the same read-only task triggers, so human touches per task is a real per-seat metric.
 - **Not every integration reports usage or exposes rewind.** Check, per seat, that usage is actually recorded before relying on the cost ledger for it.
 - **A permission cap set in a client is per-device, not server-enforced**, unless the control plane has a server-side policy. Verify where the cap actually lives.
+
+## Scheduling
+
+- **Reserve shared surfaces.** Files, registries, and schemas that several work items touch get one live seat at a time. Run disjoint work in parallel. Check overlap before dispatch.
+- **Schedule around verification.** When CI takes longer than coding, its runtime sets the pace. Freeze the PR head while CI runs. After a failure, batch the fixes before pushing once, since each new head starts verification over.
+- **Allow write-ahead.** A worker can prepare a local stack on an in-flight PR while checks run. Give each shared surface one push-and-verify turn at a time.
+- **Rebase a shared stack in order.** Rebase one PR onto main, merge it through the gate, and rebase the next onto the new main.
+- **Keep the live roster to the workers doing current work.** Duplicate seats on a PR, finished or stale threads, and idle seats signal loss of control. Cull them immediately.
+- **Place each worker by measured load.** At dispatch, check every eligible fleet host. Use the least-loaded one and break ties by repo affinity.
 
 ## Dispatch flow
 
@@ -121,7 +130,7 @@ sequenceDiagram
 ### Isolation tiers
 
 1. **Worktree threads** *(baseline — proven in operation)*: a fresh workspace per task, task-scoped credentials, provider keys outside the workspace, no production credentials reachable.
-2. **Per-task containers** *(advanced — specified, not yet proven)*: the same boundary hardened with a container per task. A lighter sandbox tier on the same host, with full-access speed inside the boundary, is a candidate to evaluate before a full container platform. Adopt a tier only when the work log shows the lower tier is not enough.
+2. **Per-task containers** *(advanced — specified, not yet proven)*: the same boundary hardened with a container per task. A lighter sandbox tier on the same host, with full-access speed inside the boundary, is a candidate to evaluate before a full container platform. Adopt a tier only when [the work record](work-log-and-attribution.md) shows the lower tier is not enough.
 
 ## Oversight
 

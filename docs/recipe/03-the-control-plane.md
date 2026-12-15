@@ -46,7 +46,7 @@ The control plane is the program that runs your seats. It conducts each seat in 
 
 ## Advanced — per-task containers
 
-*Advanced: specified, not yet proven in operation.* Worktree isolation is the baseline: a fresh workspace per task, task-scoped credentials, provider keys outside the workspace. A container per task would harden the same boundary, and a lighter on-host sandbox may be an intermediate tier. Do not build either until your [work log](../model/work-log-and-attribution.md) shows worktree isolation is not enough.
+*Advanced: specified, not yet proven in operation.* Worktree isolation is the baseline: a fresh workspace per task, task-scoped credentials, provider keys outside the workspace. A container per task would harden the same boundary, and a lighter on-host sandbox may be an intermediate tier. Do not build either until your [work record](../model/work-log-and-attribution.md) shows worktree isolation is not enough.
 
 **Done when** every seat completes a read-only task, the working tree is unchanged afterward, each seat's approvals behave as you configured (a write is asked for, an auto-accept worktree thread edits without asking), and a worktree can be created as the machine account.
 

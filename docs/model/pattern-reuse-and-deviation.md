@@ -20,7 +20,7 @@ The document also carries the **capability inventory**: what the pattern already
 
 Every repo's agent entry file ([templates/agents-md-snippet.md](../../templates/agents-md-snippet.md)) carries a short paragraph, verbatim, ahead of its pointer to the docs index: the standards document binds this work; read the standards that apply before planning or coding; standards are followed as written; a deviation without an approved exception on record is a defect; if a standard blocks the work, stop and escalate.
 
-- Every execution spec lists the standard IDs that apply to the work item. Every work-log sign-out attests conformance, or names the exception relied on.
+- Every execution spec lists the standard IDs that apply to the work item. The pull request records conformance or names the exception relied on.
 - Where a standard can be enforced mechanically (import contracts, CI checks, scaffold templates), it is. A generator that starts conformant outranks a document that hopes.
 
 ## Roles

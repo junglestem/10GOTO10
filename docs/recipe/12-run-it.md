@@ -24,7 +24,7 @@ Decide the owner's weekly hours for the factory and the depth of the needs-atten
 
 ## The improvement loop
 
-- **The work log is the sensor.** Query it for send-backs, ETA misses, blockers, and rework; find the suboptimal station by data.
+- **The work record is the sensor.** Read PR history, review verdicts, and queue state for send-backs, blockers, and rework. Look for the station where they recur.
 - **Lessons.** Incidents and post-deploy failures auto-file labelled work items with a diagnostics bundle and append to the lessons file; the committee chair reads it at planning time.
 - **The third-repetition rule.** When an agent performs the same routine a third time, compile it into a deterministic scripted step and track the deterministic share.
 - **The nightly sweep.** Undocumented material changes are written into the wiki the same night (one PR, the owner merges); gaps in a repo's own docs become docs issues in that repo.
@@ -32,11 +32,11 @@ Decide the owner's weekly hours for the factory and the depth of the needs-atten
 
 ## When to add the eval suite (ADVANCED)
 
-Add it once you have a few dozen merged PRs with complete work-log sessions, including rework. Build 15–25 replayed tasks from real merged PRs, each with its recorded outcome as expected result, and run it whenever a seat configuration, committee prompt, or reviewer config changes. It is specified but not yet proven; treat the first runs as calibration of the suite itself. Its measurements are also what justify enabling risk-tiered merging: set the criteria thresholds from the track record, never from feel.
+Add it once you have a few dozen merged PRs with recorded outcomes, including rework. Build 15–25 replayed tasks from real merged PRs, each with its recorded outcome as expected result, and run it whenever a seat configuration, committee prompt, or reviewer config changes. It is specified but not yet proven; treat the first runs as calibration of the suite itself. Its measurements are also what justify enabling risk-tiered merging: set the criteria thresholds from the track record, never from feel.
 
 ## When to add the isolation tier (ADVANCED)
 
-Worktree isolation (fresh workspace, task-scoped credentials, provider keys outside the workspace, no production credentials reachable) is the baseline. Per-task containers, or a lighter sandbox on the same host, are specified but not yet proven. Add one only when the work log shows the baseline boundary is not enough, and evaluate the lighter tier first. See [agent fleet](../model/agent-fleet.md).
+Worktree isolation (fresh workspace, task-scoped credentials, provider keys outside the workspace, no production credentials reachable) is the baseline. Per-task containers, or a lighter sandbox on the same host, are specified but not yet proven. Add one only when the [work record](../model/work-log-and-attribution.md) shows the baseline boundary is not enough, and evaluate the lighter tier first. See [agent fleet](../model/agent-fleet.md).
 
 ## Pitfalls
 
