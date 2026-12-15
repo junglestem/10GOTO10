@@ -7,7 +7,7 @@ The catalog of this wiki, read first. Each page compiles one or more documents i
 - [Factory process](factory-process.md) — the line from intake to monitor, the gate's stations in order, and where humans sit.
 - [Planning committee](planning-committee.md) — the voting peer committee, routing, and the committee report.
 - [Closing gate](closing-gate.md) — the ordered stations every PR passes, loop caps, and risk-tiered merging.
-- [Conductor and seats](conductor-and-seats.md) — the fleet's roles, seats as configurations, and trust boundaries.
+- [Conductor and seats](conductor-and-seats.md) — the fleet's roles, seat configurations, scheduling, and trust boundaries.
 - [Human gates](human-gates.md) — the five touchpoints, what never runs unattended, and the attention budget.
 - [Work record](work-log.md) — the pull request, review verdict comments, and queue state; seats do not file work logs.
 - [Continuous improvement](continuous-improvement.md) — sensors, lessons, the eval suite, and the third-repetition rule.

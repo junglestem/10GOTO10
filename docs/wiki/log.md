@@ -2,6 +2,11 @@
 
 Append-only record of wiki operations. Each entry carries the date, the source, and what changed. Corrections are new entries, never edits.
 
+## 2026-12-15 — Factory scheduling
+
+- **Source**: owner direction on scheduling and the work record.
+- **Pages updated**: [conductor and seats](conductor-and-seats.md), [continuous improvement](continuous-improvement.md), and [index](index.md). The [fleet model](../model/agent-fleet.md#scheduling) defines the scheduling rules. The recipe applies them at dispatch and at the gate and uses the work record for operational evidence.
+
 ## 2026-12-15 — Docs currency
 
 - **Source**: owner rulings on the work record, the closing gate, dispatch, and stacked merges. No new raw source.

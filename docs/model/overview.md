@@ -62,7 +62,7 @@ flowchart LR
 | 4. Execution | A worker seat builds the approved spec in an isolated worktree. The pull request is the record of the work; no seat files a work log. | [agent fleet](agent-fleet.md), [the work record](work-log-and-attribution.md) |
 | 5. The gate | Every PR passes the same stations in the same order, then merges. | [closing gate](closing-gate.md) |
 | 6. Deploy & production | A merge deploys. Production reports back to the oversight board. | below |
-| 7. Feedback & improvement | Incidents file work items; the work log is the sensor; lessons change the process. | [continuous improvement](continuous-improvement.md) |
+| 7. Feedback & improvement | Incidents file work items; the work record is the sensor; lessons change the process. | [continuous improvement](continuous-improvement.md) |
 
 ### Deploy and production rails
 

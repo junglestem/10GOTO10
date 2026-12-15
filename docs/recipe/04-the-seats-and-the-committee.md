@@ -19,7 +19,7 @@ Seat definitions, the split between committee seats and worker seats, and the co
 
 ## Decisions to make
 
-- Which configurations are committee seats and which are workers. Use a larger budget on committee seats (rework is the expensive path). The conductor dispatches worker seats by measured load and capability, across lineages, not by a standing preference for one vendor.
+- Which configurations are committee seats and which are workers. Use a larger budget on committee seats (rework is the expensive path). Use capability to choose an eligible worker configuration across lineages. Place the worker by the dispatch rules in [stage 5](05-the-conductor.md).
 - How votes are collected: each seat posts its vote and reason before seeing the others', then the chair tallies.
 - Where reports are filed (in the project repo, next to the work item).
 

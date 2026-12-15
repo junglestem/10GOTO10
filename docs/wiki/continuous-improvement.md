@@ -1,6 +1,6 @@
 # Continuous improvement
 
-**Summary**: The factory finds and designs out its own weak stations: the work log is the sensor, lessons change the process, and repeated routines are compiled into deterministic steps.
+**Summary**: The factory finds and designs out its own weak stations: the work record is the sensor, lessons change the process, and repeated routines are compiled into deterministic steps.
 
 **Sources**: [Continuous improvement](../model/continuous-improvement.md), [work log and attribution](../model/work-log-and-attribution.md).
 
@@ -10,7 +10,7 @@
 
 ## Mechanisms
 
-- **Work log as sensor** — send-backs, ETA misses, blockers, and rework are queried, not guessed.
+- **Work record as sensor** — pull request history, review verdicts, and queue state show send-backs, blockers, and rework.
 - **Outcome counters** — cost per merged PR is always read beside change-failure rate, escaped defects, and human touches.
 - **Incidents feed planning** — failures file labelled work items and append to the lessons file the chair reads at planning time.
 - **Eval suite** (advanced — not yet proven) — replayed tasks gate configuration changes.
