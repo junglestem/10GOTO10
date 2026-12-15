@@ -4,13 +4,13 @@
 
 **Sources**: [The planning committee](../model/planning-committee.md), [the factory model overview](../model/overview.md).
 
-**Last updated**: 2026-12-11
+**Last updated**: 2026-12-15
 
 ---
 
 ## Why a committee
 
-Rework is the expensive path, so the factory spends its larger budget at planning to pick the best approach the first time. Different lineages fail differently; the value is disagreement resolved on the record. Execution afterwards goes to the most cost-effective configuration for the work type.
+Rework is the expensive path, so the factory spends its larger budget at planning to pick the best approach the first time. Different lineages fail differently; the value is disagreement resolved on the record. The conductor then dispatches execution by measured load and capability, across lineages, not by a standing preference for one vendor.
 
 ## Routing
 

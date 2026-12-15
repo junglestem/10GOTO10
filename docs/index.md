@@ -8,14 +8,14 @@ The front door. Every document collection in this repo is linked from here, and 
 
 | Collection | What it is |
 |---|---|
-| [model/](model/overview.md) | **The model**, in the abstract: overview, planning committee, closing gate, human in the loop, agent fleet, work log and attribution, continuous improvement, the app architecture pattern, and pattern reuse and deviation. The canonical home of the model's content. |
+| [model/](model/overview.md) | **The model**, in the abstract: overview, planning committee, closing gate, human in the loop, agent fleet, work record and attribution, continuous improvement, the app architecture pattern, and pattern reuse and deviation. The canonical home of the model's content. |
 | [recipe/](recipe/README.md) | **The factory bootstrap**: a numbered sequence, stage 00 to 12, that takes a new adopter to a working factory and one real change taken end to end. Each stage ends with a done-when check and is labelled baseline or advanced. |
 | [guide/](guide/README.md) | **The user guide** for the owner: daily operation, reviewing a committee report, reviewing a closing packet, adding a repo, troubleshooting, and about (origins, credits, how to cite). |
 | [schema/](schema/README.md) | **The folder standard** and the [wiki schema](schema/wiki-schema.md): how knowledge is laid out and how agents ingest, cite, and lint it. |
 | [wiki/](wiki/index.md) | **The compiled wiki**: concept pages that compile the model docs, with an index and an append-only [log](wiki/log.md). |
 | [raw/](raw/README.md) | External, citable sources only. Read-only. |
 | [inbox/](inbox/README.md) | Notes dropped for ingest, and [processed/](inbox/processed/README.md) once filed. |
-| [../templates/](../templates/) | Templates: [committee report](../templates/committee-report.md), [work item](../templates/work-item.md), [work-log session](../templates/work-log-session.md), [closing packet](../templates/closing-packet.md), [agent entry snippet](../templates/agents-md-snippet.md), a [CI gate skeleton](../templates/ci-gate/github-actions-django-ci.yml), and a [deployment blueprint skeleton](../templates/deploy/render-blueprint.yaml). |
+| [../templates/](../templates/) | Templates: [committee report](../templates/committee-report.md), [work item](../templates/work-item.md), [retired work-log notice](../templates/work-log-session.md), [closing packet](../templates/closing-packet.md), [agent entry snippet](../templates/agents-md-snippet.md), a [CI gate skeleton](../templates/ci-gate/github-actions-django-ci.yml), and a [deployment blueprint skeleton](../templates/deploy/render-blueprint.yaml). |
 
 ## Repo-level files
 

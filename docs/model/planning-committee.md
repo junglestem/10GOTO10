@@ -1,6 +1,6 @@
 # The planning committee
 
-Planning is where the factory spends its largest budget. Rework is the expensive path, so a committee spends tokens up front to pick the best approach the first time; execution then goes to the most cost-effective configuration for the work type.
+Planning is where the factory spends its largest budget. Rework is the expensive path, so a committee spends tokens up front to pick the best approach the first time. The conductor then dispatches execution by measured load and capability, across lineages, not by a standing preference for one vendor.
 
 ## Intake and routing
 

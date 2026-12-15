@@ -21,7 +21,7 @@
 
 ## Related pages
 
-- [Work log](work-log.md)
+- [Work record](work-log.md)
 - [The wiki pattern](the-wiki-pattern.md)
 - [Closing gate](closing-gate.md)
 - [Glossary](glossary.md)

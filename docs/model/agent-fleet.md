@@ -69,10 +69,10 @@ flowchart LR
 
 ## Seats
 
-A **seat** is a configuration: model × harness × effort. Seats are drawn from at least two, ideally three, distinct model lineages, each running in its native harness under the control plane. Roster is chosen directly, not by a bake-off; configurations are scored by outcomes in the work log (see [work log](work-log-and-attribution.md)), not by token price.
+A **seat** is a configuration: model × harness × effort. Seats are drawn from at least two, ideally three, distinct model lineages, each running in its native harness under the control plane. The conductor dispatches across those lineages by measured load and capability, not by a standing preference for one vendor. Roster is chosen directly, not by a bake-off; configurations are scored by outcomes in the work log (see [work log](work-log-and-attribution.md)), not by token price.
 
 - **Committee seats** plan and vote, as threads. They do not work as builders on the item they planned.
-- **Worker seats** execute approved specs. Execution goes to the most cost-effective configuration for the work type.
+- **Worker seats** execute approved specs. The conductor chooses the configuration by measured load and capability.
 - The conductor is neither: it chairs, dispatches, and surfaces approvals, and does not work as a seat.
 
 Lessons about running seats under a control plane that carry across implementations:
@@ -129,6 +129,6 @@ The oversight board has one principle: **one intake shape per app, filled by per
 
 ## What a worker session carries
 
-Dispatch carries two standing companions: the diagnostics bundle (when the item came from an incident or failing check) and the product's compiled **context brief** from its repo wiki — the maintained synthesis a seat reads instead of re-deriving the product's context from raw sources. Every dispatch also opens a work-log session (see [work log](work-log-and-attribution.md)).
+Dispatch carries two standing companions: the diagnostics bundle (when the item came from an incident or failing check) and the product's compiled **context brief** from its repo wiki — the maintained synthesis a seat reads instead of re-deriving the product's context from raw sources. The record of the work is the pull request, its review verdict comments, and the queue state (see [the work record](work-log-and-attribution.md)). A dispatch does not open a work log.
 
-Committee and conductor threads are never closed early while working or blocked. A thread's work is **Cleared** when its PR has passed the review bot's final pass and peer review with nothing outstanding **and** its work-log session is signed out. Approval and merge are not part of clearance. Cleared threads are archived after the closing review, multi-agent sessions together.
+Committee and conductor threads are never closed early while working or blocked. A thread's work is **Cleared** when its PR has passed the review bot's final pass and peer review with nothing outstanding. Approval and merge are not part of clearance. Cleared threads are archived after the closing review, multi-agent sessions together.

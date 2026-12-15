@@ -1,6 +1,6 @@
 # Daily operation
 
-The owner is fire-and-forget: you should never have to hold a follow-up in your head. Work logs, the closing gate, and standing reports are the safety net that makes that safe. See [human in the loop](../model/human-in-the-loop.md) for the model; this page is the practice.
+The owner is fire-and-forget: you should never have to hold a follow-up in your head. The work record (the pull request, its review verdict comments, and the queue state), the closing gate, and standing reports are the safety net that makes that safe. See [human in the loop](../model/human-in-the-loop.md) for the model; this page is the practice.
 
 ## The single front door
 
@@ -18,11 +18,11 @@ The conductor interrupts you at exactly five points. If something else interrupt
 
 ## The merge queue
 
-The conductor owns the queue. A pull request is not clear until the conductor says "merge now", and the call carries its place in the order. The order exists to avoid rework: PRs that touch the same ground merge in the sequence that conflicts least, and parallel work on the same files is serialized or deliberately stacked. **Merge from the queue, never from the raw PR list.**
+The conductor owns the queue. A pull request is not clear until the conductor says "merge now", and the call carries its place in the order. The order exists to avoid rework: pull requests that touch the same ground merge in the sequence that conflicts least, and parallel work on the same files is serialized. When stacked pull requests share files, rebase one onto main, merge it, then rebase the next onto the new main. **Merge from the queue, never from the raw PR list.**
 
 ## What you do not hear
 
-Rebases, fix rounds, review rounds, thread completions. Silence means everyone is working. If you are waiting on something and see nothing, ask — a missing message is never a dropped thread; the work logs and the conductor's watch hold the state.
+Rebases, fix rounds, review rounds, thread completions. Silence means everyone is working. If you are waiting on something and see nothing, ask — a missing message is never a dropped thread; the pull request, its review verdict comments, and the queue state hold the record.
 
 ## Standing reports
 
@@ -41,19 +41,15 @@ A step that routinely needs you to re-join, re-approve, or re-authenticate is a 
 
 Dispatching committee-planned work before you approve its report; destructive or irreversible production data operations; credential or access changes. Expect to be asked, in the front-door chat, every time.
 
-## Reading a work-log session
+## Reading the work record
 
-Each session is one file in `docs/worklog/` in the project repo, one per agent session. To read one:
+No seat files a work log. To see what happened, read three places:
 
-1. **Header** — seat configuration, work item, timestamps. Confirm the seat matches what the committee report assigned.
-2. **Sign-in** — the assignment as given, with scope boundaries. Does it match the approved spec?
-3. **Progress updates** — status (on track, at risk, blocked), what was done, the next step, and an ETA with its basis and as-of time. A stale as-of time means a stale ETA. A blocked entry names the blocker.
-4. **Sign-out** — outcome (PR opened, handed back, escalated), blockers, human touches, conformance to the standards or the exception relied on, one-line summary.
-5. **Closing note by the conductor** — appears only if the thread died; it says so.
+1. **The pull request** — authorship is the seat that did the work. The discussion is part of the record.
+2. **Review verdict comments** — each verdict names the head it reviewed. A reviewer does not push commits to that branch. If the head moved after the comment, the verdict no longer covers the branch.
+3. **The queue** — readiness and merge order. A pull request is not clear until the conductor says so here.
 
-Logs are append-only. A correction is a new entry, not an edit. Cost is not in the log: it comes from the usage ledgers and is joined to the PR by the `Session:` ID.
-
-Use the logs as a sensor: stations that generate many send-backs, blown ETAs, or rework rounds show up there. Ask the conductor to query it rather than guessing.
+Cost is not in this record. Where the factory keeps cost figures, they come from each harness's own ledger, never from a number a seat typed. See [the work record](../model/work-log-and-attribution.md).
 
 ## Tempo posture
 

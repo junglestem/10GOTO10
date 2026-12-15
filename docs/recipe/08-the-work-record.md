@@ -4,30 +4,27 @@
 
 ## What you are building
 
-The mechanism that records who did what: every dispatched piece of work opens a work-log session, every PR names its session, and cost comes only from the harnesses' own ledgers. The model is in [work log and attribution](../model/work-log-and-attribution.md); this stage makes it real.
+The record of who did what, without a work log. No seat files one. The pull request, its review verdict comments, and the queue state are the record. Attribution is pull-request authorship and review comments. The model is in [the work record and attribution](../model/work-log-and-attribution.md); this stage makes it real.
 
 ## Steps
 
-1. **Adopt the session ID format.** `<YYYY-MM-DD>-<repo>-<issue>-<seat>`, date first so files sort by day.
-2. **Add the template.** Put [../../templates/work-log-session.md](../../templates/work-log-session.md) where seats can copy it, and create `docs/worklog/` in each project repo. One file per session, named for its session ID, so no two writers ever touch the same file.
-3. **Teach the three entries.** Sign-in on accepting dispatch (timestamp, host and thread, seat configuration, work item and report, the assignment as given); progress updates (status, done, next, ETA with its basis and as-of time; a blocked update names the blocker); sign-out at handoff (outcome, blockers, human touches, conformance, one-line summary).
-4. **Make the conductor verify sign-in.** Work is not considered dispatched, and not started, until the session record exists. Put this in the conductor's rules.
-5. **Require `Session: <session-id>` in every PR body.** Add it to the pull-request template and check for it as part of the gate (a simple scripted check on the PR body is enough). A PR from the fleet with no session behind it is a process exception, not something to absorb silently.
-6. **Set up the cost ledger.** Cost data comes only from an aggregator that reads each harness's own session ledger on each host and joins sessions to PRs mechanically through the `Session:` ID. Do not ask seats to self-report tokens or cost. For each seat, verify that its harness actually records usage; if one does not, mark its cost as unknown rather than estimating.
-7. **Close dead sessions honestly.** If a thread dies mid-session, the conductor closes the session with a note saying exactly that, marked as the conductor's. The conductor writes nothing else in another seat's file.
+1. **Make the pull request the record of the work.** The seat that does the work opens the pull request, so authorship is the attribution. Do not add a `Session:` line, and do not create `docs/worklog/`.
+2. **Deliver review verdicts as comments.** A reviewer comments on the pull request and names the head it reviewed. Put this in the conductor's rules and in the agent entry rules ([../../templates/agents-md-snippet.md](../../templates/agents-md-snippet.md)).
+3. **Forbid reviewer pushes.** A review seat never pushes commits to the branch it is reviewing. A push moves the head and invalidates the verdict. A fix goes back to the authoring seat.
+4. **Keep queue state as part of the record.** The conductor's merge queue is where readiness and merge order live. A pull request is not clear until the queue says so.
+5. **Do not ask seats to self-report tokens or cost.** Where you keep cost figures, they come from each harness's own ledger. A seat does not type them into a file.
 
 ## Decisions
 
-- Which fields your oversight board reads from the log (bench, contributions, cost views).
-- How often long tasks must post a progress update (the model's default: at least once per working day).
+- How a verdict comment names the head it reviewed, so a later reader can see which commit the verdict covers.
 
 ## Pitfalls
 
-- Editing earlier entries. The log is append-only; corrections are new entries.
-- Putting cost in the sign-out. It is deliberately absent.
-- Sessions that span several work items. A session is one agent, one work item, one seat.
-- Forgetting rework. Cost per merged PR sums every session that touched the item, send-back rounds included.
+- A reviewer pushing a fix onto the branch. That move invalidates the verdict.
+- Filing a session log out of habit. There is nothing to sign.
+- Treating a missing chat message as missing state. The pull request, the verdict comments, and the queue hold the record.
+- Asking a seat to estimate its own cost.
 
-**Done when** a PR carries `Session: <id>` in its body and the log file with that ID exists, is signed in, and resolves to the PR; and the ledger aggregator reports a cost for that session without anyone typing a number.
+**Done when** a pull request's author is the seat that did the work, each review verdict is a comment naming the head it covers, no commit on the branch was pushed by the reviewer, and the queue shows whether the pull request is clear to merge.
 
 Next: [Stage 9 — The closing gate](09-the-closing-gate.md).

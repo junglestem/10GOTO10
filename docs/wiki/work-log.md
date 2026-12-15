@@ -1,32 +1,28 @@
-# Work log
+# Work record
 
-**Summary**: Each dispatched session writes one append-only file — sign-in, progress, sign-out — whose session ID rides in the PR body, joining front-end assignment to back-end attribution.
+**Summary**: Seats do not file work logs. The pull request, its review verdict comments, and the queue state are the record; attribution is pull-request authorship and review comments.
 
-**Sources**: [Work log and attribution](../model/work-log-and-attribution.md).
+**Sources**: [The work record and attribution](../model/work-log-and-attribution.md).
 
-**Last updated**: 2026-12-11
+**Last updated**: 2026-12-15
 
 ---
 
-## The session
+## Stopped
 
-A session is one agent, on one work item, in one seat. The ID is `<YYYY-MM-DD>-<repo>-<issue>-<seat>`; the file is `docs/worklog/<session-id>.md`. One writer per file means no merge conflicts. Work is not started until the sign-in record exists. The template is [work-log-session.md](../../templates/work-log-session.md).
+Seats do not file work logs, by owner ruling on 2026-12-13. There is no sign-in file, no `docs/worklog/` session, and no `Session:` line a pull request must carry. The old session template is a retired notice, not a form.
 
-## What the log carries
+## The record
 
-Attribution, outcomes, blockers, rework, and human touches. ETAs carry their basis and as-of time. Cost is deliberately absent: an aggregator reads each harness's session ledger and joins sessions to PRs via the `Session:` line in the PR body. Self-reported cost is not used.
+- **The pull request** — authorship is the seat that did the work.
+- **Review verdict comments** — a reviewer comments and names the head it reviewed. A reviewer never pushes commits to that branch: a push moves the head and invalidates the verdict.
+- **The queue state** — the conductor's merge queue holds readiness and order.
 
-## Attribution and cost
+Token and cost figures are not part of this record and are never self-reported. Where the factory keeps them, they come from each harness's own ledger.
 
-Contributions credit the seat configuration that ran the session. Cost per merged PR sums every session that touched the item, rework included. A fleet PR with no session behind it is a process exception.
+## Attribution
 
-## Corpus for the eval suite
-
-The log is the raw material for the eval suite (advanced — not yet proven): 15–25 replayed tasks from real merged PRs, including failures, run when a seat configuration, committee prompt, or reviewer configuration changes.
-
-## Rules
-
-Append-only; corrections are new entries. A dead thread's session is closed by the conductor with a note saying so.
+Contributions credit the authoring seat and the seat that wrote each review comment. A pull request whose authorship does not show which seat did the work is a process exception, surfaced on the oversight board.
 
 ## Related pages
 

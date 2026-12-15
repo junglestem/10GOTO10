@@ -29,11 +29,11 @@ On the full-committee lane, three or four seats from distinct lineages take the 
 
 ## 5. Implementation
 
-Worker seats build the approved spec — each in an isolated worktree, in a signed-in [work-log session](../../templates/work-log-session.md), opening pull requests against the spec. The budget sits in the planning, so execution is deliberately the most mechanical step: build what was approved, file questions back through the conductor when the spec runs out, and never improvise a design decision the committee did not make.
+Worker seats build the approved spec — each in an isolated worktree, opening pull requests against the spec. No seat files a work log. The pull request is the record of the work. The budget sits in the planning, so execution is deliberately the most mechanical step: build what was approved, file questions back through the conductor when the spec runs out, and never improvise a design decision the committee did not make.
 
 ## 6. The gate
 
-Every pull request passes [the closing gate](../model/closing-gate.md) in order — security and quality checks, independent code review, holdout verification, peer review, the owner's review of the [closing packet](reviewing-a-closing-packet.md), final review, merge. A failure at any station sends the work back to build, never forward. The conductor calls "merge now" with the PR's place in the order, and only when its checks have cleared.
+Every pull request passes [the closing gate](../model/closing-gate.md) in order — security checks, the automated review bot's first pass, holdout verification, peer review, the owner's review of the [closing packet](reviewing-a-closing-packet.md), the review bot's final pass, merge. Peer review is a full-strength station, never an optimization target. A failure at any station sends the work back to build, never forward. The conductor calls "merge now" with the PR's place in the order, and only when its checks have cleared. When stacked pull requests share files, the order is serial: rebase one, merge it, then rebase the next onto the new main.
 
 ## 7. Ship, observe, learn
 
