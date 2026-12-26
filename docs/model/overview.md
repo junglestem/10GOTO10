@@ -45,6 +45,12 @@ flowchart LR
 
 What this factory builds is a modular monolith, HTMX-first, on a reference stack of Django + HTMX + Alpine + Tailwind + Huey — one app pattern, the one in use here; the model requires a declared pattern, not this one (see [the app architecture pattern](app-architecture-pattern.md)). Cross-app work goes through plain service functions, never view-to-view. API endpoints are added per named consumer, not per model. See [the app architecture pattern](app-architecture-pattern.md).
 
+### Canonical artifacts and dispatch
+
+The model repository owns the [recipe](../recipe/README.md), model, [guide](../guide/README.md), [skills](../../skills/README.md), [playbooks](../../playbooks/README.md), and [tools](../../tools/README.md). Consuming repositories use canonical artifacts by pointer only. The brief explicitly invokes each artifact by its canonical path, and the conductor records the model repository’s HEAD at dispatch. An app owns its verification skill instance and generates it from the canonical template in [skills](../../skills/README.md). This is the sole copy exception.
+
+Pattern credit: Lauren Tan (poteto) and pstack (MIT).
+
 ## 2. The flow
 
 ```mermaid

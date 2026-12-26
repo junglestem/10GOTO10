@@ -8,7 +8,7 @@ The standard folder structure for a repo's knowledge base, and the rules for wor
 - `docs/wiki/` — compiled markdown pages maintained by agents: linked, indexed in `docs/wiki/index.md`, each page citing its sources (issue, PR, commit, or raw document). `docs/wiki/log.md` is the append-only ingest log.
 - `docs/inbox/` — notes dropped for ingest; filed by the ingest pass and moved to `docs/inbox/processed/`.
 - `docs/schema/` — this standard and the repo's other operating rules.
-- **Flat form (small repos):** a repo whose living documentation is small runs flat — canonical living pages directly under `docs/`, dated records in `docs/worklog/` and `docs/committee/`, front door at `docs/index.md`, and no `raw/`/`wiki/`/`inbox/` layers. It graduates to the layered form above when its size demands it.
+- **Flat form (small repos):** a repo whose living documentation is small runs flat — canonical living pages directly under `docs/`, dated committee records in `docs/committee/`, front door at `docs/index.md`, and no `raw/`/`wiki/`/`inbox/` layers. It graduates to the layered form above when its size demands it.
 
 ## Rules
 

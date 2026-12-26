@@ -4,13 +4,13 @@
 
 **Sources**: [The work record and attribution](../model/work-log-and-attribution.md).
 
-**Last updated**: 2026-12-15
+**Last updated**: 2026-12-26
 
 ---
 
 ## Stopped
 
-Seats do not file work logs, by owner ruling on 2026-12-13. There is no sign-in file, no `docs/worklog/` session, and no `Session:` line a pull request must carry. The old session template is a retired notice, not a form.
+Seats do not file work logs, by owner ruling on 2026-12-13.
 
 ## The record
 
