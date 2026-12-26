@@ -6,7 +6,7 @@ jungleSTEM is the steward of 10GOTO10. The model is published by its steward, an
 
 ## External contributions
 
-The repo is public to read and copy under the [Apache License 2.0](LICENSE). **External contributions are not accepted** at this time: please do not open pull requests with changes to the model. You are welcome to fork, adapt, and build on it under the license. Where you find a defect or gap, an issue describing it is the most useful thing to leave, though the steward is under no obligation to act on it.
+The repo is public to read and copy under the [Apache License 2.0](LICENSE). **External contributions are not accepted** at this time: please do not open pull requests with changes to the model. You are welcome to fork, adapt, and build on it under the license.
 
 Because there are no external contributions, there is no contributor sign-off or license-assignment step. Anything the steward publishes here is licensed under Apache 2.0 on the way in and on the way out.
 
@@ -25,6 +25,6 @@ Before a steward-side change is pushed, the change is checked against a case-ins
 - names of people, clients, and sibling products;
 - pricing and currency figures;
 - internal issue, pull-request, session, and thread identifiers, and internal standards identifiers;
-- attribution wording outside the files that are meant to carry it (the README, this file, `NOTICE`, `LICENSE`, and `docs/guide/about.md`).
+- attribution wording outside the files that are meant to carry it (the README, this file, `NOTICE`, `LICENSE`, and `docs/guide/about.md`). Pattern credits also belong wherever the credited pattern is adopted or described.
 
 The owner also reads the full diff of any change before merging it.

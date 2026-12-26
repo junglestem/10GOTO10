@@ -4,7 +4,7 @@ How agents operate a repo's wiki. The folder standard itself is in [README.md](R
 
 ## Purpose
 
-The wiki is the repo's compiled knowledge base: structured, interlinked markdown that agents create and maintain from the raw layer — source documents, issues, specs, committee reports, and work logs. The owner curates the sources, reviews by exception, and guides the analysis. Any factory seat may work the wiki; the schema is the same for all of them.
+The wiki is the repo's compiled knowledge base: structured, interlinked markdown that agents create and maintain from the raw layer — source documents, issues, specs, committee reports, and pull requests. The owner curates the sources, reviews by exception, and guides the analysis. Any factory seat may work the wiki; the schema is the same for all of them.
 
 ## Folder structure
 

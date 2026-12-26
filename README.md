@@ -4,8 +4,6 @@
 
 **An open-source software-factory model — a repeatable recipe for building production software with a planning committee of AI seats, a deterministic closing gate, and a human in the loop.**
 
-10GOTO10 was created at, and is maintained by, jungleSTEM.
-
 ## What this is
 
 10GOTO10 describes a way to run a software factory in which AI agents do the cognitive work *between* deterministic stages:
@@ -18,6 +16,8 @@ Around those sit the supporting parts: a conductor that is the single front door
 
 ## What is in the repo
 
+This repository is the canonical home of the evolving 10GOTO10 model. It serves the steward’s factory first and gives others a public pattern they can adapt. The [model](docs/model/overview.md), [recipe](docs/recipe/README.md), and [guide](docs/guide/README.md) live under `docs/`, alongside [skills](skills/README.md), [playbooks](playbooks/README.md), and [tools](tools/README.md) at the repository root. Consuming repos use these artifacts by pointer only. The brief names the canonical path and dispatch records this repository’s HEAD. The sole copy exception is an app’s verification skill instance, which the app generates from the canonical template here and owns. Pattern credit: Lauren Tan (poteto) and pstack (MIT).
+
 ```
 10GOTO10/
 ├── README.md        this file
@@ -25,8 +25,10 @@ Around those sit the supporting parts: a conductor that is the single front door
 ├── NOTICE           attribution
 ├── CONTRIBUTING.md  how changes to the model arrive
 ├── AGENTS.md        entry point for agents working in this repo
-├── templates/       committee report, work item, retired work-log notice, closing packet,
-│                    agent-entry snippet, CI gate skeleton
+├── skills/          instructions for seats
+├── playbooks/       factory procedures
+├── tools/           repeatable utilities
+├── templates/       reports, work items, agent entry, CI, and deployment
 └── docs/
     ├── index.md     front door — links every collection
     ├── model/       the factory model, in the abstract

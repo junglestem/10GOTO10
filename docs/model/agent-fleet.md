@@ -138,6 +138,8 @@ The oversight board has one principle: **one intake shape per app, filled by per
 
 ## What a worker session carries
 
+When a brief invokes a shared skill, playbook, or tool, follow the [canonical artifact and dispatch rules](overview.md#canonical-artifacts-and-dispatch).
+
 Dispatch carries two standing companions: the diagnostics bundle (when the item came from an incident or failing check) and the product's compiled **context brief** from its repo wiki — the maintained synthesis a seat reads instead of re-deriving the product's context from raw sources. The record of the work is the pull request, its review verdict comments, and the queue state (see [the work record](work-log-and-attribution.md)). A dispatch does not open a work log.
 
 Committee and conductor threads are never closed early while working or blocked. A thread's work is **Cleared** when its PR has passed the review bot's final pass and peer review with nothing outstanding. Approval and merge are not part of clearance. Cleared threads are archived after the closing review, multi-agent sessions together.

@@ -49,8 +49,8 @@ Symptom, cause, fix. For the model behind each item, follow the links.
 
 ## Someone is looking for a session ETA
 
-- **Cause.** Progress ETAs used to live in work-log updates. Seats no longer file those.
-- **Fix.** Readiness and blockers are the queue state and the pull request. Do not open a session file to hold an ETA. If the thread is dead, see above. See [the work record](../model/work-log-and-attribution.md).
+- **Cause.** A readiness or blocker update has yet to reach the work record.
+- **Fix.** Readiness and blockers are the queue state and the pull request. If the thread is dead, see above. See [the work record](../model/work-log-and-attribution.md).
 
 ## A worker says a standard blocks the task
 

@@ -2,12 +2,6 @@
 
 How the factory knows who did what. Seats do not file work logs. That practice stopped by owner ruling on 2026-12-13. The record of a piece of work is the pull request, the review verdict comments on it, and the queue state.
 
-Attribution is carried by pull-request authorship and by review comments. No session file joins assignment to outcome, and no seat writes one.
-
-## What a seat does not file
-
-No seat files a work log. There is no sign-in, no progress file, and no sign-out. A seat does not create `docs/worklog/`, does not put a `Session:` line in a pull request, and does not wait on a session record before starting. The file at [templates/work-log-session.md](../../templates/work-log-session.md) is a retired notice so old links still resolve. It is not a form to copy.
-
 ## The record
 
 Three things, together, are the record:
