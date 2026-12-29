@@ -23,3 +23,7 @@ Append-only record of wiki operations. Each entry carries the date, the source, 
 
 - Indexed the [canonical artifact layout and dispatch rules](../model/overview.md#canonical-artifacts-and-dispatch).
 - Updated the [work record page](work-log.md) after removing the retired session template.
+
+## 2026-12-28 — Design plumb line
+
+- Indexed the [design plumb line](../model/pattern-reuse-and-deviation.md#design-plumb-line) and linked it from the [app-pattern recipe](../recipe/10-the-app-pattern.md).

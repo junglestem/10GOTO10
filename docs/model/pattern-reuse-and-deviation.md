@@ -23,6 +23,30 @@ Every repo's agent entry file ([templates/agents-md-snippet.md](../../templates/
 - Every execution spec lists the standard IDs that apply to the work item. The pull request records conformance or names the exception relied on.
 - Where a standard can be enforced mechanically (import contracts, CI checks, scaffold templates), it is. A generator that starts conformant outranks a document that hopes.
 
+## Design plumb line
+
+Use **Plaid for pattern and the Laws of UX (LUX) for law**. Measure layout,
+spacing, typography, and component construction against the adopted pattern.
+Use the Laws of UX to check how people perceive and use the result. Turn
+applicable findings into testable local standards with stable IDs in the
+standards register.
+
+Measure every UI or UX change. The brief names the applicable pattern and
+usability standards, the behaviors to check, and the states those checks cover.
+The UI review verdict names each standard measured, records the observed
+result, and points to the evidence, such as a rendered state, a measured
+interaction, or a task test. Variance from an adopted standard is a defect
+unless an approved exception covers it. Cite that exception in the verdict.
+When a usability finding challenges an adopted pattern, bring the evidence
+to the owner for a ruling and record the decision in the register.
+
+When usability principles pull in different directions and the register and
+owner rulings leave the choice open, weigh task completion without misleading
+the user first, then predictable outcomes, proportionate effort, and the
+quality of the experience through completion. Function takes precedence over
+appearance. Resolve a remaining tie with the smallest test that can answer the
+question with a real user.
+
 ## Roles
 
 - **Conductor.** Keeps the standards document current; bounces non-conforming specs before dispatch; tracks exceptions and their expiries; runs a standards-versus-code audit (sampled merged PRs against the standards) as a standing item at the roadmap-and-intake review, with drift filed as work items.
