@@ -17,7 +17,7 @@ The catalog of this wiki, read first. Each page compiles one or more documents i
 - [Canonical artifacts and dispatch](../model/overview.md#canonical-artifacts-and-dispatch) — where shared artifacts live, how briefs reference them, and the app verification skill exception.
 
 - [App architecture pattern](app-architecture-pattern.md) — modular monolith, HTMX-first, service seam, API per consumer.
-- [Pattern reuse](pattern-reuse.md) — reference implementation, derived children, standards, and exceptions.
+- [Pattern reuse](pattern-reuse.md) — reference implementation, derived children, standards, exceptions, and the [design plumb line](../model/pattern-reuse-and-deviation.md#design-plumb-line).
 - [The wiki pattern](the-wiki-pattern.md) — raw, wiki, inbox, schema, and how ingest, Q&A, and lint work.
 
 ## Reference

@@ -17,6 +17,8 @@ A first application scaffolded on the factory's standing shape, with the pattern
 7. **Record the pattern version.** Note in the app's docs which pattern version it derives from (see [pattern reuse and deviation](../model/pattern-reuse-and-deviation.md)).
 8. **Add both checks to the gate definition** and the ruleset (using bare check-run names; see [stage 9](09-the-closing-gate.md)).
 
+9. **Measure the UI.** Apply the [design plumb line](../model/pattern-reuse-and-deviation.md#design-plumb-line) to the scaffold’s first UI change. Name the applicable standards in the brief and record the measurements in the UI review verdict.
+
 ## Decisions
 
 - Whether this first app becomes the **reference implementation** other apps derive from. If so, keep it small, tested, and demonstrating every standard.
@@ -28,6 +30,6 @@ A first application scaffolded on the factory's standing shape, with the pattern
 - A module hidden behind a feature flag. An unused module is absent, not disabled.
 - Enforcing the seam by code review. Reviewers notice less as agent volume grows; the contract check does not.
 
-**Done when** a deliberate view-to-view import between two modules fails CI on the contract check, and a new API route with no declared consumer fails the route check.
+**Done when** a deliberate view-to-view import between two modules fails CI on the contract check, and a new API route with no declared consumer fails the route check. The first UI review verdict records what it measured against the brief’s named standards.
 
 Next: [Stage 11 — The first end-to-end run](11-the-first-end-to-end-run.md).
