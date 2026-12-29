@@ -68,3 +68,17 @@ Precedence between conflicting standards is not defined by the model. Interim ha
 ## Removal is a change like any other
 
 Removing a capability — a feature, an integration, a page — goes through the same gate as adding one. The removal is complete when the capability is gone from the code, the configuration, the documentation, and every reference to it, and the closing packet shows the search that proves it: the capability's names and identifiers, searched across every repository it touched, returning nothing the change did not intend to leave. A reference left behind is a zombie — something that still polls, still documents, or still bills for a thing that no longer exists.
+
+## Worked example of the design plumb line
+
+The [jungleSTEM + ABOS Visual Style Guide (PDF)](abos-visual-style-guide.pdf)
+shows the method on a shipping product. Plaid’s published design system supplies
+the interface patterns. Jon Yablonski’s [Laws of UX](https://lawsofux.com/)
+supplies the usability principles that jungleSTEM adopts as local standards
+A1–A10.
+
+Measure every UI or UX change against the applicable standards in the default
+color theme. The brief names the standards. The review verdict names each
+standard measured and records whether the change meets it. The guide renders
+plates from the shipping product and labels them with the governing standard
+and a measured detail, giving reviewers a concrete reference for the check.
